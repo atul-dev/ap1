@@ -1,0 +1,114 @@
+# Garhwali — a free course in the language of the Garhwal Himalaya
+
+A structured, offline-capable course for learning **Garhwali (गढ़वाली)**, from first sounds to
+everyday conversation. It needs no account and no paid services. Every word shows where it comes from
+and how well it is attested.
+
+> **Before you rely on it:** none of the content has yet been reviewed by a native speaker, and the
+> course has no audio. Everything is drawn from published sources and labelled with its confidence.
+> See [`research/CONTENT_VERIFICATION.md`](research/CONTENT_VERIFICATION.md) and
+> [`CONTRIBUTING.md`](CONTRIBUTING.md) if you can help.
+
+## What is in it
+
+- **10 levels, 50 lessons** (Level 0 Introduction → Level 9 Learning with speakers). Each lesson has an
+  objective, new words with romanisation, Devanagari (where a source prints it) and meaning,
+  explanations, practice and a revision summary, plus regional alternatives, a dialogue, a cultural
+  note and a listening step wherever the sources support them.
+- **Practice:** multiple choice in both directions, matching, fill-in-the-blank, word order, spot the mistake,
+  choosing the right reply in a dialogue, and listening (once recordings exist). Missed questions come
+  back once at the end of a session.
+- **Mastery-based progress:** 80% on first attempts completes a lesson, and a level test unlocks the
+  next level. An “Open all levels” setting lets people who already speak some Garhwali skip ahead.
+- **Spaced review** (Leitner boxes) of every word you have learned, plus a “weak words” mode.
+- **XP, daily goal, streak and badges.** Progress is stored in the browser (`localStorage`) and can be
+  exported and imported as a file.
+- **Reference sections:** vocabulary with search and filters, grammar notes, dialogues, regional
+  variation (named varieties and side-by-side forms), and a full source list.
+- **Honest labelling:** *Commonly understood*, *Alternative*, *Region-specific*, *Traditional*,
+  *Informal*, *Respectful*, *Loanword*; confidence *Well attested* / *Attested* / *Needs checking*;
+  and *Not yet verified* until a native speaker signs off.
+- **Works offline** as an installable web app (PWA) after the first visit.
+- Responsive from phones up; keyboard shortcuts (1–4 to answer, Enter to continue); reduce-motion setting;
+  romanisation with or without diacritics; Devanagari on/off.
+
+## Running it
+
+Requires Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server with hot reload |
+| `npm run build` | Type-checks and builds the static site into `dist/` |
+| `npm run preview` | Serves the built site locally |
+| `npm test` | Unit tests, content integrity checks and exercise checks (Vitest) |
+| `npm run test:e2e` | Browser tests: every page, lesson flow, mastery, persistence, phone layout, offline (Playwright) |
+| `npm run report` | Regenerates `research/CONTENT_VERIFICATION.md` from the data |
+| `npm run lint` | Lints with oxlint |
+
+For the browser tests, install a browser once with `npx playwright install chromium` (or point
+`PW_CHROMIUM` at an existing Chromium).
+
+## Deploying
+
+The build is a plain static site: `dist/` can be served by any static host. It uses relative paths and
+hash-based URLs (`/#/lesson/l1-greetings`), so it works from a sub-folder and needs no server rewrites.
+
+- **GitHub Pages:** build, then publish `dist/` (for example with the `actions/upload-pages-artifact` and
+  `actions/deploy-pages` actions, or by pushing `dist/` to a `gh-pages` branch).
+- **Netlify / Vercel / Cloudflare Pages:** build command `npm run build`, output directory `dist`.
+- **Any web server:** copy `dist/` to the web root.
+
+Serve it over HTTPS (or `localhost`) so the service worker can install and the site works offline.
+
+## How it is built
+
+React 19, TypeScript, Vite, Tailwind CSS v4, React Router (hash router), `vite-plugin-pwa` (Workbox).
+Fonts are self-hosted (Inter, Fraunces, Noto Sans Devanagari), so nothing is loaded from third parties.
+
+```
+src/
+  types/content.ts         Content schema (Expression, Lesson, Level, GrammarTopic, …)
+  data/                    All course content, separate from the UI
+    sources.ts             Bibliography; every Garhwali form cites ids from here
+    vocabulary/            Words, phrases, sentences
+    grammar/  conversations/  dialects/  curriculum/
+  services/
+    validateContent.ts     Integrity rules for the content
+    exercises.ts           Generates exercises from lesson data (deterministic per attempt)
+    srs.ts                 Spaced repetition
+    progress.ts            XP, streaks, unlocking, mastery, badges
+  progress/                React context that persists progress to localStorage
+  components/  pages/      UI
+  tests/                   Vitest tests
+e2e/                       Playwright tests
+public/audio/              Audio manifest (empty) and how to add recordings
+research/                  Research notes and the content verification report
+scripts/                   Report generator
+```
+
+Exercises are generated from the content, so adding a word to a lesson’s `newItems` is enough for it to
+be taught, practised, reviewed and tested. Words marked as near-synonyms (the `group` field) are never offered as wrong answers for each other.
+
+## Content and sources
+
+- [`research/RESEARCH_NOTES.md`](research/RESEARCH_NOTES.md) — the sources used and rejected, linguistic
+  findings, regional variation, conflicts between sources, and the limits of the research.
+- [`research/CONTENT_VERIFICATION.md`](research/CONTENT_VERIFICATION.md) — generated counts by confidence and
+  label, and lists of the items that most need a native speaker.
+- The in-app **Sources** page lists every reference.
+
+Rules the content follows: no invented translations or grammar; no Hindi presented as Garhwali without a
+Garhwali source; Devanagari only where a source prints it; regional forms are labelled with their area;
+dialogues are assembled only from attested phrases and say so; nothing is marked verified without a
+recorded review. These rules are enforced by `npm test`.
+
+## Contributing
+
+Corrections, regional forms and recordings from Garhwali speakers are the most useful contributions. See
+[`CONTRIBUTING.md`](CONTRIBUTING.md) and [`public/audio/README.md`](public/audio/README.md).
