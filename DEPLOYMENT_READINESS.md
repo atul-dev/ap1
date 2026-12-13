@@ -19,7 +19,7 @@
 
 ## Security status
 
-**PASS.** 14 findings were fixed: 2 medium, 7 low and 5 informational. No critical or high findings were found.
+**PASS.** 15 findings were fixed: 2 medium, 8 low (one of them rated high by CodeQL's rule, in a build-time script) and 5 informational. No critical or high-severity issue remains in the application.
 
 ## Remaining risks
 
