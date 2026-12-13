@@ -27,7 +27,7 @@ These are all low or informational. Details are in `SECURITY_AUDIT.md` §11.
 
 - GitHub Pages cannot send custom headers. The CSP is delivered via `<meta>` (no `frame-ancestors` or reporting), and clickjacking is handled by a script-based frame guard.
 - The default branch has no protection rules, and Dependabot security updates are off. Both are owner settings this session could not change.
-- CodeQL, `npm audit signatures` and Dependency Review run only in GitHub Actions. Their results are recorded below once available.
+- CodeQL found one issue in a build-time script (fixed, SEC-15). It now reports 0 results, and any future high or critical result fails CI.
 
 ## Build and test status (local, clean `npm ci --ignore-scripts`)
 
@@ -51,6 +51,37 @@ step itself.
 **Approved for deployment.** All ten mandatory conditions pass. The remaining risks are low or informational,
 documented, and come from hosting limits or owner-only settings, not from defects in the application.
 
+## CI results (GitHub Actions)
+
+| Run | Commit | Verify job (audit, signatures, lint, types, tests, e2e, build) | CodeQL | Deploy |
+| --- | --- | --- | --- | --- |
+| 49149834813 / 49149834800 | `d564649` | ✅ success | ✅ success | ❌ Pages not enabled |
+| 49150565596 / 49150565608 | `e48e67c` | ✅ success | ❌ 1 result, gate failed (SEC-15) | ❌ Pages not enabled |
+| 49150775354 | `6a6f578` | ✅ success | ✅ 0 results | ❌ Pages not enabled |
+
+In CI, `npm audit` found 0 vulnerabilities; 388 packages have verified registry signatures and 165 have verified
+attestations; the 30 unit and 20 browser tests passed.
+
 ## Deployment record
 
-_Filled in after the workflow has run._
+**Status: BLOCKED. Not deployed.**
+
+The deploy job reaches GitHub's official `actions/deploy-pages` step with a verified artifact. It then fails with:
+
+```
+Creating Pages deployment failed — HttpError: Not Found
+Ensure GitHub Pages has been enabled: https://github.com/atul-dev/ap1/settings/pages
+```
+
+The repository has `has_pages: false`. Turning Pages on is a repository-settings change. This session's GitHub
+access refuses that API (`403 Access to this GitHub API path is not permitted through this proxy`), the same
+restriction that blocked renaming the repository. Working around it, for example with a personal access token
+stored as a secret, would weaken the least-privilege design, so that was not done.
+
+**To finish the deployment (owner, about a minute):**
+
+1. Open **https://github.com/atul-dev/ap1/settings/pages**.
+2. Under *Build and deployment → Source*, choose **GitHub Actions**. Nothing else needs changing.
+3. Open the latest *Verify and deploy* run in the **Actions** tab and click **Re-run failed jobs**, or push any commit.
+
+The site will then be at **https://atul-dev.github.io/ap1/**. Nothing in the code needs to change.
