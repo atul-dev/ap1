@@ -16,7 +16,8 @@ const by = <T, K extends string>(xs: T[], f: (x: T) => K) =>
   xs.reduce<Record<string, number>>((m, x) => ((m[f(x)] = (m[f(x)] ?? 0) + 1), m), {});
 const table = (head: string[], rows: (string | number)[][]) =>
   [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map((r) => `| ${r.join(' | ')} |`)].join('\n');
-const esc = (s: string) => s.replace(/\|/g, '\\|');
+/** Escapes text for a Markdown table cell: backslashes first, then pipes; newlines become spaces. */
+const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 
 const taught = new Set(lessons.flatMap((l) => l.newItems));
 const conf = by(expressions, (e) => e.confidence);

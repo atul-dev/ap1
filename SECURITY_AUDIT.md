@@ -4,8 +4,9 @@
 CI configuration and GitHub hosting setup · **Method:** manual code review, plus the automated tools listed in
 §10. Each tool was actually run unless the table says otherwise.
 
-**Result:** no critical or high-severity issues were found. Two medium, seven low and five informational
-findings were found and fixed. The remaining risks are listed in §11. Most of them come from limits of
+**Result:** no critical or high-severity issues were found in the application. CodeQL flagged one issue as
+high by its rule's severity score, in a build-time report script that is never shipped (SEC-15). It was fixed.
+In all, two medium, seven low, five informational and that one CodeQL finding were fixed. The remaining risks are listed in §11. Most of them come from limits of
 GitHub Pages, or from repository settings this session could not change.
 
 ---
@@ -59,7 +60,7 @@ review, import and export) runs in the browser, so no functionality had to chang
 | Install scripts | Only `esbuild` (`node install.js`, a well-known binary check) and `fsevents` (macOS only). The full test suite and build pass with `npm ci --ignore-scripts`, which CI now uses |
 | Registry / confusion | Every package resolves from `registry.npmjs.org`. The package is `private: true` and has no scoped internal names, so there is no dependency-confusion target |
 | Integrity | Every lockfile entry has an integrity hash, except 6 packages bundled inside the optional `@tailwindcss/oxide-wasm32-wasi` tarball (normal for bundled dependencies) |
-| `npm audit signatures` | **Not run locally**: this environment cannot reach the Sigstore TUF host. It runs in CI on every build (§8) |
+| `npm audit signatures` | Not runnable locally (this environment cannot reach the Sigstore TUF host). **In CI: 388 packages have verified registry signatures and 165 have verified provenance attestations**, with no invalid signatures |
 | Abandoned or unneeded packages | None found. All direct dependencies are actively maintained and used |
 
 ---
@@ -204,7 +205,9 @@ the `github-pages` environment. Concurrency is set so deployments cannot overlap
 | Vitest | **30 tests passed**: content integrity, exercise generation, progression and mastery, SRS, plus 9 security tests (hostile backups, prototype pollution, type confusion, oversize files, URL schemes, audio paths, Trusted Types policy) |
 | Playwright on the production build under `/ap1/` | **20 tests passed**: every route with no console errors, internal link check, CSP present with no violations, script injection blocked, malformed import and corrupt storage handled, framing refused, `404.html` redirect, deep link and refresh, lesson flow, 80% mastery gate, level test unlocking, persistence after reload, export and reset, phone layout (no horizontal overflow), bottom navigation, lesson on a phone, offline reload |
 | `actionlint`, `zizmor` | Clean |
-| CodeQL, `npm audit signatures`, Dependency Review | Configured to run in GitHub Actions. Their results appear only after the workflows run (see `DEPLOYMENT_READINESS.md`) |
+| CodeQL 2.27.6 (`security-extended`, GitHub Actions) | Scanned 62/62 TypeScript files, 3 workflow files and `index.html`. **1 result**: `js/incomplete-sanitization` in `scripts/content-report.ts` (rule security-severity ≥ 7). Fixed (SEC-15). The workflow now prints every result and fails on any high or critical one |
+| `npm audit signatures` (GitHub Actions) | 388 verified registry signatures, 165 verified attestations |
+| Dependency Review | Runs on pull requests only. No pull request has been opened yet |
 | `gitleaks`, Semgrep, OWASP ZAP | **Not run** (not available in this environment) |
 
 ### OWASP Top 10 (2021) relevance
@@ -244,6 +247,7 @@ the `github-pages` environment. Concurrency is set so deployments cannot overlap
 | SEC-12 | Info | Duplicate precache entries; implicit cache cleanup | Deduplicated; explicit cleanup and quota handling |
 | SEC-13 | Info | Export link revoked before download could start in some browsers | Delayed revoke |
 | SEC-14 | Info | Lint did not enforce security rules or fail on warnings | Security rules as errors, `--deny-warnings` |
+| SEC-15 | Low (CodeQL rates the rule high) | `scripts/content-report.ts` escaped `\|` but not `\\` when writing Markdown tables, so crafted content could break table markup in the generated report. It is a build-time developer tool; nothing it touches reaches users | Escape backslashes first, then pipes and newlines. Found by CodeQL in CI |
 
 ### Remaining (accepted or needing the repository owner)
 
@@ -252,6 +256,5 @@ the `github-pages` environment. Concurrency is set so deployments cannot overlap
 | R-1 | Low | Headers cannot be set on GitHub Pages: no `frame-ancestors`, CSP reporting, Permissions-Policy or own `X-Content-Type-Options` | Accepted for a static learning site. If stronger headers are ever needed, put a CDN that can add headers (for example Cloudflare) in front of a custom domain |
 | R-2 | Low | The default branch has no protection rules | Settings → Branches: require pull requests and the "Verify and deploy" and "CodeQL" checks before merging, and block force-pushes |
 | R-3 | Low | Dependabot security updates disabled | Settings → Code security: enable Dependabot security updates |
-| R-4 | Info | `npm audit signatures` and CodeQL have not yet produced results | They run in the first CI run. Review the results there |
-| R-5 | Info | Progress in `localStorage` can be edited by the user | No impact: nothing is shared or trusted server-side |
-| R-6 | Info | The default branch has an auto-generated name (`ccr-86e2686d-pvyfyv`) | Optionally rename it to `main` in Settings, then update the branch name in the three workflows |
+| R-4 | Info | Progress in `localStorage` can be edited by the user | No impact: nothing is shared or trusted server-side |
+| R-5 | Info | The default branch has an auto-generated name (`ccr-86e2686d-pvyfyv`) | Optionally rename it to `main` in Settings, then update the branch name in the three workflows |
