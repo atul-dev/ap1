@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
@@ -35,5 +35,8 @@
     "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "glob": "^15.0.3"
   }
 }

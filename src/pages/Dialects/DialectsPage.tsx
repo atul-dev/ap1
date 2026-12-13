@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Notice, PageHeader } from '../../components/common/ui';
-import { SourceList, useRoman } from '../../components/lessons/ExpressionCard';
+import { SourceList } from '../../components/lessons/ExpressionCard';
+import { useRoman } from '../../components/lessons/useRoman';
 import { alternativeSets, comparisons, districtNotes, varieties } from '../../data/dialects';
 import { expressionById } from '../../data/vocabulary';
 

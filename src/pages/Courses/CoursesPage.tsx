@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { lessonById, levelById, levels } from '../../data/curriculum';
-import { ButtonLink, Card, PageHeader, ProgressBar, cx } from '../../components/common/ui';
+import { ButtonLink, Card, PageHeader, ProgressBar } from '../../components/common/ui';
+import { cx } from '../../components/common/helpers';
 import { useProgress } from '../../progress/ProgressContext';
 import {
   isAssessmentAvailable,

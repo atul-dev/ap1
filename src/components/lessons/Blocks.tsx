@@ -4,7 +4,8 @@ import { expressionById } from '../../data/vocabulary';
 import type { Block, GrammarTopic, Table } from '../../types/content';
 import { AudioButton } from '../audio/AudioButton';
 import { ConfidenceBadge, Notice } from '../common/ui';
-import { ExpressionCard, GarhwaliText, SourceList, useRoman } from './ExpressionCard';
+import { ExpressionCard, GarhwaliText, SourceList } from './ExpressionCard';
+import { useRoman } from './useRoman';
 
 export function DataTable({ table }: { table: Table }) {
   const roman = useRoman();

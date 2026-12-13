@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ExpressionCard, useRoman } from '../../components/lessons/ExpressionCard';
-import { PageHeader, cx } from '../../components/common/ui';
+import { ExpressionCard } from '../../components/lessons/ExpressionCard';
+import { useRoman } from '../../components/lessons/useRoman';
+import { PageHeader } from '../../components/common/ui';
+import { cx } from '../../components/common/helpers';
 import { lessons } from '../../data/curriculum';
 import { categoryLabels, expressionById, expressions } from '../../data/vocabulary';
 import { useProgress } from '../../progress/ProgressContext';

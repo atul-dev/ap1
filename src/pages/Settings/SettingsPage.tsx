@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Button, Card, Notice, PageHeader } from '../../components/common/ui';
 import { useProgress } from '../../progress/ProgressContext';
+import { MAX_IMPORT_BYTES } from '../../services/progress';
 import { toSimpleRoman } from '../../utils/romanization';
 
 function Row({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
@@ -42,7 +43,8 @@ export function SettingsPage() {
     a.href = URL.createObjectURL(blob);
     a.download = 'garhwali-progress.json';
     a.click();
-    URL.revokeObjectURL(a.href);
+    // Revoke after the download has started; revoking at once can cancel it in some browsers.
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
 
   return (
@@ -126,13 +128,18 @@ export function SettingsPage() {
           <input
             ref={fileRef}
             type="file"
-            accept="application/json"
+            accept="application/json,.json"
             className="hidden"
             onChange={async (e) => {
               const f = e.target.files?.[0];
-              if (!f) return;
-              setMessage(importData(await f.text()) ? 'Progress imported.' : 'That file is not a valid progress backup.');
               e.target.value = '';
+              if (!f) return;
+              if (f.size > MAX_IMPORT_BYTES) {
+                setMessage('That file is too large to be a progress backup.');
+                return;
+              }
+              if (!confirm('Replace the progress on this device with the progress in this file?')) return;
+              setMessage(importData(await f.text()) ? 'Progress imported.' : 'That file is not a valid progress backup.');
             }}
           />
           <Button

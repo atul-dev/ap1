@@ -1,5 +1,5 @@
 import { Button, ButtonLink, Card } from '../../components/common/ui';
-import { useRoman } from '../../components/lessons/ExpressionCard';
+import { useRoman } from '../../components/lessons/useRoman';
 import { expressionById } from '../../data/vocabulary';
 import { practisedIds } from '../../services/exercises';
 import { badgeDefs } from '../../services/progress';

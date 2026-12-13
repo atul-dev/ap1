@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import {
   STORAGE_KEY,
   hydrate,
+  parseBackup,
   initialState,
   recordAssessmentResult,
   recordLessonResult,
@@ -54,7 +55,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   // Keep several open tabs in sync.
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY && e.newValue) setAll({ state: hydrate(JSON.parse(e.newValue)), ok: true });
+      if (e.key !== STORAGE_KEY || !e.newValue) return;
+      try {
+        setAll({ state: hydrate(JSON.parse(e.newValue)), ok: true });
+      } catch {
+        /* Ignore a malformed value written by another tab or extension. */
+      }
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
@@ -98,14 +104,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const exportData = useCallback(() => JSON.stringify(state, null, 2), [state]);
   const importData = useCallback(
     (json: string) => {
-      try {
-        const parsed = JSON.parse(json);
-        if (parsed?.version !== 1) return false;
-        setState(hydrate(parsed));
-        return true;
-      } catch {
-        return false;
-      }
+      const next = parseBackup(json);
+      if (next) setState(next);
+      return next !== null;
     },
     [setState],
   );

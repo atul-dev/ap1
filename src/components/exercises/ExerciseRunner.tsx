@@ -3,8 +3,9 @@ import { expressionById } from '../../data/vocabulary';
 import { practisedIds } from '../../services/exercises';
 import type { AnswerRecord } from '../../services/progress';
 import type { Exercise } from '../../types/content';
-import { Button, ProgressBar, cx } from '../common/ui';
-import { useRoman } from '../lessons/ExpressionCard';
+import { Button, ProgressBar } from '../common/ui';
+import { cx } from '../common/helpers';
+import { useRoman } from '../lessons/useRoman';
 import { ChoiceView, DialogueChoiceView, FillView, ListenView, MatchView, OrderView } from './ExerciseViews';
 
 export interface RunResult {

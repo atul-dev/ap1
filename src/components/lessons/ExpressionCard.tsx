@@ -5,13 +5,12 @@ import { expressionById } from '../../data/vocabulary';
 import { useProgress } from '../../progress/ProgressContext';
 import type { Expression } from '../../types/content';
 import { displayRoman } from '../../utils/romanization';
+import { safeExternalUrl } from '../../utils/safeUrl';
+import { useRoman } from './useRoman';
 import { AudioButton } from '../audio/AudioButton';
-import { ConfidenceBadge, LabelBadge, VerifiedBadge, cx } from '../common/ui';
+import { ConfidenceBadge, LabelBadge, VerifiedBadge } from '../common/ui';
+import { cx } from '../common/helpers';
 
-export function useRoman() {
-  const { state } = useProgress();
-  return (text: string) => displayRoman(text, state.settings.romanization);
-}
 
 /** Large Garhwali display: Devanagari (if attested and enabled) plus romanisation. */
 export function GarhwaliText({ expr, size = 'md' }: { expr: Expression; size?: 'md' | 'lg' | 'xl' }) {
@@ -41,8 +40,8 @@ export function SourceList({ ids }: { ids: string[] }) {
         if (!s) return null;
         return (
           <li key={id}>
-            {s.url ? (
-              <a href={s.url} target="_blank" rel="noreferrer" className="underline decoration-stone-300 hover:text-pine-700">
+            {safeExternalUrl(s.url) ? (
+              <a href={safeExternalUrl(s.url)!} target="_blank" rel="noopener noreferrer" className="underline decoration-stone-300 hover:text-pine-700">
                 {s.author ? `${s.author}, ` : ''}
                 {s.title}
               </a>

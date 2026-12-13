@@ -1,10 +1,8 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { Confidence, UsageLabel } from '../../types/content';
+import { cx, labelText } from './helpers';
 
-export function cx(...c: (string | false | null | undefined)[]) {
-  return c.filter(Boolean).join(' ');
-}
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'accent' | 'danger';
 const variants: Record<Variant, string> = {
@@ -127,15 +125,6 @@ export function ConfidenceBadge({ level }: { level: Confidence }) {
   );
 }
 
-export const labelText: Record<UsageLabel, string> = {
-  common: 'Commonly understood',
-  alternative: 'Alternative form',
-  'region-specific': 'Region-specific',
-  traditional: 'Traditional',
-  informal: 'Informal',
-  respectful: 'Respectful',
-  loanword: 'Loanword',
-};
 
 export function LabelBadge({ label, dialect }: { label: UsageLabel; dialect?: string }) {
   return (

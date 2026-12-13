@@ -1,0 +1,106 @@
+# Verifies every change and deploys the default branch to GitHub Pages.
+#
+# Security notes
+# - The workflow token is read-only by default. Only the deploy job gets
+#   `pages: write` and `id-token: write`, which the official Pages deployment needs.
+# - Pull requests run the verify job only, with a read-only token, and never deploy.
+#   `pull_request_target` is deliberately not used.
+# - Third-party code is limited to GitHub's own actions, pinned to full commit SHAs.
+# - Dependencies are installed from the lockfile with `npm ci --ignore-scripts`,
+#   so no package install script runs in CI.
+name: Verify and deploy
+
+on:
+  push:
+    branches: [ccr-86e2686d-pvyfyv]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Security checks, tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies from the lockfile (no install scripts)
+        run: npm ci --ignore-scripts
+
+      - name: Dependency audit (fails on high or critical)
+        run: npm audit --audit-level=high
+
+      - name: Verify registry signatures and provenance
+        run: npm audit signatures
+
+      - name: Lint (warnings fail the build)
+        run: npm run lint
+
+      - name: Type-check
+        run: npx tsc -b
+
+      - name: Unit, content and security tests
+        run: npm test
+
+      - name: Build for GitHub Pages
+        run: npm run build
+        env:
+          SITE_BASE_PATH: /${{ github.event.repository.name }}/
+
+      - name: Check the build contains no source maps or environment files
+        run: |
+          if find dist -name '*.map' -o -name '.env*' | grep -q .; then
+            echo "::error::Build output contains source maps or .env files"; exit 1
+          fi
+          grep -q 'http-equiv="Content-Security-Policy"' dist/index.html
+
+      - name: Install the browser for end-to-end tests
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests (production build served under a sub-path)
+        run: npm run test:e2e
+
+      - name: Rebuild the site for upload
+        # The end-to-end run rebuilds dist/ for its own sub-path; rebuild for this repository.
+        run: npm run build
+        env:
+          SITE_BASE_PATH: /${{ github.event.repository.name }}/
+
+      - name: Upload the site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/ccr-86e2686d-pvyfyv'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write # publish the uploaded site
+      id-token: write # prove to Pages that this workflow run produced the artifact
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -179,7 +179,7 @@ export const sources: Source[] = [
     title: 'Essays on Garhwali proverbs, उत्तराखंडी ई-पत्रिका',
     author: 'Bhishma Kukreti',
     year: '2013–2014',
-    url: 'http://e-magazineofuttarakhand.blogspot.com/2013/11/anger-management-lesion-in-garhwali.html',
+    url: 'https://e-magazineofuttarakhand.blogspot.com/2013/11/anger-management-lesion-in-garhwali.html',
     kind: 'blog',
     reliability: 'medium',
     access: 'search-extract',

@@ -59,12 +59,22 @@ For the browser tests, install a browser once with `npx playwright install chrom
 The build is a plain static site: `dist/` can be served by any static host. It uses relative paths and
 hash-based URLs (`/#/lesson/l1-greetings`), so it works from a sub-folder and needs no server rewrites.
 
-- **GitHub Pages:** build, then publish `dist/` (for example with the `actions/upload-pages-artifact` and
-  `actions/deploy-pages` actions, or by pushing `dist/` to a `gh-pages` branch).
-- **Netlify / Vercel / Cloudflare Pages:** build command `npm run build`, output directory `dist`.
-- **Any web server:** copy `dist/` to the web root.
+**GitHub Pages (set up in this repository).** `.github/workflows/deploy.yml` runs on every push to the default
+branch. It installs from the lockfile, runs the dependency audit, lint, type-check, unit tests and browser
+tests, builds the site, and then deploys it with GitHub's official Pages actions. Pull requests are verified but
+never deployed. Pages must be enabled once by the repository owner: **Settings → Pages → Build and deployment →
+Source: GitHub Actions**.
 
-Serve it over HTTPS (or `localhost`) so the service worker can install and the site works offline.
+Other hosts (Netlify, Vercel, Cloudflare Pages, any web server): build with `npm run build` and publish `dist/`.
+Set `SITE_BASE_PATH` (for example `/my-folder/`) if the site does not live at the domain root, so that
+`404.html` redirects to the right place. Serve it over HTTPS so the service worker can install.
+
+## Security
+
+See [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md) and [`DEPLOYMENT_READINESS.md`](DEPLOYMENT_READINESS.md). In short:
+no accounts, no server, no third-party scripts or trackers; a strict Content Security Policy with Trusted Types
+in production builds; all stored and imported data is validated; CI runs `npm audit`, signature checks, CodeQL
+and Dependency Review.
 
 ## How it is built
 

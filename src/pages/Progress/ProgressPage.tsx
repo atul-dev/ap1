@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Card, PageHeader, ProgressBar, cx } from '../../components/common/ui';
+import { Card, PageHeader, ProgressBar } from '../../components/common/ui';
+import { cx } from '../../components/common/helpers';
 import { levels } from '../../data/curriculum';
 import { useProgress } from '../../progress/ProgressContext';
 import { badgeDefs, effectiveStreak, levelCompletion, localDate } from '../../services/progress';

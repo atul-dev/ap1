@@ -1,6 +1,7 @@
 import { lessonById, levels } from '../data/curriculum';
 import type { RomanMode } from '../utils/romanization';
-import { newCard, review, type Card } from './srs';
+import { expressionById } from '../data/vocabulary';
+import { MAX_BOX, newCard, review, type Card } from './srs';
 
 /**
  * Pure progression logic. The React context wraps these functions and
@@ -73,22 +74,107 @@ export function initialState(): ProgressState {
 }
 
 /** Merge stored data defensively so old or partial saves never crash the app. */
+/** Largest progress file accepted on import (bytes). A full course is ~100 KB. */
+export const MAX_IMPORT_BYTES = 1_000_000;
+const MAX_ACTIVITY_DAYS = 3660;
+const MAX_TIME = 8.64e15; // largest valid Date
+
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const num = (v: unknown, min: number, max: number, fallback: number): number =>
+  typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback;
+const int = (v: unknown, min: number, max: number, fallback: number) => Math.round(num(v, min, max, fallback));
+const bool = (v: unknown, fallback: boolean) => (typeof v === 'boolean' ? v : fallback);
+const optTime = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= MAX_TIME ? v : undefined);
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const own = (o: Record<string, unknown>, k: string) => Object.prototype.hasOwnProperty.call(o, k);
+
+/** Keep only entries whose key is a known id, validating each value. */
+function pick<T>(raw: unknown, isKnown: (id: string) => boolean, clean: (v: Record<string, unknown>, id: string) => T): Record<string, T> {
+  const out: Record<string, T> = {};
+  if (!isObj(raw)) return out;
+  for (const id of Object.keys(raw)) {
+    const v = raw[id];
+    if (isKnown(id) && isObj(v)) out[id] = clean(v, id);
+  }
+  return out;
+}
+
+/**
+ * Turns anything read from localStorage or an imported file into a valid
+ * ProgressState. Stored data is untrusted: every field is type-checked and
+ * clamped, unknown keys are dropped, and only ids that exist in the course are
+ * kept, so malformed or hostile data cannot crash the app, smuggle in extra
+ * properties or grow without bound.
+ */
 export function hydrate(raw: unknown): ProgressState {
   const base = initialState();
-  if (!raw || typeof raw !== 'object') return base;
-  const r = raw as Partial<ProgressState>;
-  if (r.version !== 1) return base;
+  if (!isObj(raw) || raw.version !== 1) return base;
+  const levelIds = new Set(levels.map((l) => l.id));
+  const badgeIds = new Set(badgeDefs.map((b) => b.id));
+
+  const lessons = pick(raw.lessons, (id) => own(lessonById, id), (v): LessonProgress => ({
+    bestScore: num(v.bestScore, 0, 1, 0),
+    completed: bool(v.completed, false),
+    attempts: int(v.attempts, 0, 1e6, 0),
+    completedAt: optTime(v.completedAt),
+  }));
+  const levelsProgress = pick(raw.levels, (id) => levelIds.has(id), (v): LevelProgress => ({
+    bestScore: num(v.bestScore, 0, 1, 0),
+    passed: bool(v.passed, false),
+    attempts: int(v.attempts, 0, 1e6, 0),
+  }));
+  const cards = pick(raw.cards, (id) => own(expressionById, id), (v, id): Card => ({
+    id,
+    box: int(v.box, 1, MAX_BOX, 1),
+    due: optTime(v.due) ?? 0,
+    lapses: int(v.lapses, 0, 1e6, 0),
+    reviews: int(v.reviews, 0, 1e6, 0),
+    lastReviewed: optTime(v.lastReviewed),
+  }));
+
+  const activity: Record<string, number> = {};
+  if (isObj(raw.activity)) {
+    const days = Object.keys(raw.activity).filter((d) => DATE_RE.test(d)).sort().slice(-MAX_ACTIVITY_DAYS);
+    for (const d of days) activity[d] = int(raw.activity[d], 0, 1e6, 0);
+  }
+
+  const st = isObj(raw.streak) ? raw.streak : {};
+  const se = isObj(raw.settings) ? raw.settings : {};
+  const d = base.settings;
   return {
-    ...base,
-    ...r,
-    streak: { ...base.streak, ...(r.streak ?? {}) },
-    settings: { ...base.settings, ...(r.settings ?? {}) },
-    lessons: r.lessons ?? {},
-    levels: r.levels ?? {},
-    cards: r.cards ?? {},
-    activity: r.activity ?? {},
-    badges: r.badges ?? [],
+    version: 1,
+    xp: int(raw.xp, 0, 1e9, 0),
+    lessons,
+    levels: levelsProgress,
+    cards,
+    activity,
+    streak: {
+      current: int(st.current, 0, 1e5, 0),
+      longest: int(st.longest, 0, 1e5, 0),
+      lastDate: typeof st.lastDate === 'string' && DATE_RE.test(st.lastDate) ? st.lastDate : undefined,
+    },
+    badges: Array.isArray(raw.badges) ? [...new Set(raw.badges.filter((b): b is string => typeof b === 'string' && badgeIds.has(b)))] : [],
+    reviewsDone: int(raw.reviewsDone, 0, 1e9, 0),
+    settings: {
+      romanization: se.romanization === 'simple' || se.romanization === 'diacritics' ? se.romanization : d.romanization,
+      showDevanagari: bool(se.showDevanagari, d.showDevanagari),
+      explanationLanguage: se.explanationLanguage === 'hi' || se.explanationLanguage === 'en' ? se.explanationLanguage : d.explanationLanguage,
+      unlockAll: bool(se.unlockAll, d.unlockAll),
+      dailyGoalXp: int(se.dailyGoalXp, 5, 500, d.dailyGoalXp),
+      reduceMotion: bool(se.reduceMotion, d.reduceMotion),
+    },
   };
+}
+
+/** Parses a progress backup. Returns null for anything that is not one. */
+export function parseBackup(text: string): ProgressState | null {
+  if (text.length > MAX_IMPORT_BYTES) return null;
+  try {
+    const parsed: unknown = JSON.parse(text);
+    return isObj(parsed) && parsed.version === 1 ? hydrate(parsed) : null;
+  } catch {
+    return null;
+  }
 }
 
 export function localDate(now: number): string {

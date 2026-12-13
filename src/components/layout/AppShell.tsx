@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useProgress } from '../../progress/ProgressContext';
 import { effectiveStreak } from '../../services/progress';
 import { Logo } from '../common/Mountains';
-import { cx } from '../common/ui';
+import { cx } from '../common/helpers';
 import { useNow } from '../../utils/useNow';
 
 const primaryNav = [

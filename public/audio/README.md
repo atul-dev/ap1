@@ -29,6 +29,9 @@ speaker button shows “Audio not yet available” until a real recording is add
 }
 ```
 
+File paths must be inside `audio/` and use only letters, digits, `-` and `_` in folder and file names, with an
+`.mp3`, `.m4a`, `.ogg`, `.opus` or `.wav` extension. Entries that break these rules are ignored by the app.
+
 The expression ids are in `src/data/vocabulary/*.ts` and on each word page (the URL `#/word/<id>`).
 
 ## Rules
