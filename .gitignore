@@ -34,3 +34,6 @@ coverage
 !.env.example
 *.pem
 *.key
+
+# Scratch files
+*.tmp.*
