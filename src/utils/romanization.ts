@@ -1,6 +1,6 @@
 /**
- * The course romanisation uses a few diacritics (ā ī ū ṭ ḍ ṇ ḷ ṛ ṁ ñ ṅ).
- * Learners can switch to a "simple" display that replaces them with
+ * The course romanisation uses a few diacritics (ā ī ū ṭ ḍ ṇ ḷ ṛ ṁ ñ ṅ, and for
+ * Nepali ś ṣ and a tilde for nasal vowels). Learners can switch to a "simple" display that replaces them with
  * plain ASCII spellings commonly used when Garhwali is typed online.
  */
 const SIMPLE_MAP: Record<string, string> = {
@@ -20,12 +20,23 @@ const SIMPLE_MAP: Record<string, string> = {
   ṅ: 'n',
   Ṭ: 'T',
   Ḍ: 'D',
+  // Nepali romanisation: sibilants and tilde-marked nasal vowels.
+  ś: 'sh',
+  Ś: 'Sh',
+  ṣ: 'sh',
+  ã: 'an',
+  ĩ: 'in',
+  ũ: 'un',
+  ẽ: 'en',
+  '\u0303': 'n',
 };
 
 export type RomanMode = 'diacritics' | 'simple';
 
+// Every key is a single code point (the tilde is the bare combining mark), so
+// iterating code points finds them all, including a tilde left over after NFC.
 export function toSimpleRoman(text: string): string {
-  return text.normalize('NFC').replace(/[āĀīĪūŪṭḍṇḷṛṁñṅṬḌ]/g, (c) => SIMPLE_MAP[c] ?? c);
+  return Array.from(text.normalize('NFC'), (c) => SIMPLE_MAP[c] ?? c).join('');
 }
 
 export function displayRoman(text: string, mode: RomanMode): string {

@@ -1,17 +1,28 @@
-# Garhwali — a free course in the language of the Garhwal Himalaya
+# Garhwali and Nepali — free courses in two Himalayan languages
 
-A structured, offline-capable course for learning **Garhwali (गढ़वाली)**, from first sounds to
-everyday conversation. It needs no account and no paid services. Every word shows where it comes from
-and how well it is attested.
+Structured, offline-capable courses for learning **Garhwali (गढ़वाली)** and **Nepali (नेपाली)**, from
+first sounds to everyday conversation. Both use the same ten levels, lesson format and practice. They
+need no account and no paid services. Every word shows where it comes from and how well it is attested.
+Switch course with the Garhwali / Nepali buttons in the header; progress is kept separately for each course.
 
-> **Before you rely on it:** none of the content has yet been reviewed by a native speaker, and the
-> course has no audio. Everything is drawn from published sources and labelled with its confidence.
-> See [`research/CONTENT_VERIFICATION.md`](research/CONTENT_VERIFICATION.md) and
+> **Before you rely on it:** none of the content has yet been reviewed by a native speaker, and there are
+> no recordings yet. Everything is drawn from published sources and labelled with its confidence.
+> The pronunciation button uses the device's own computer voice, which is clearly labelled (see below).
+> See [`research/CONTENT_VERIFICATION.md`](research/CONTENT_VERIFICATION.md),
+> [`research/NEPALI_RESEARCH_NOTES.md`](research/NEPALI_RESEARCH_NOTES.md) and
 > [`CONTRIBUTING.md`](CONTRIBUTING.md) if you can help.
 
 ## What is in it
 
-- **10 levels, 50 lessons** (Level 0 Introduction → Level 9 Learning with speakers). Each lesson has an
+- **Two courses, Garhwali and Nepali**, each with Levels 0–9. The Nepali course has 47 lessons, about 210 words, phrases and
+  sentences, 9 grammar topics, 5 dialogues, and pages on regional variation and the four ways to say "you".
+- **Hear the pronunciation:** every word with a Devanagari spelling has a 〰 button that reads it with the
+  browser's built-in text-to-speech (Web Speech API). Nepali uses a Nepali voice when the device has one;
+  otherwise, and always for Garhwali (no device has a Garhwali voice), it uses a Hindi voice and the
+  button says **"approx. · Hindi"**. Native-speaker recordings, once added, always replace the computer voice.
+  The Listening page has a listen-and-repeat drill; Settings has an on/off switch, a speed control and a
+  test button for each course.
+- **Garhwali: 10 levels, 50 lessons** (Level 0 Introduction → Level 9 Learning with speakers). Each lesson has an
   objective, new words with romanisation, Devanagari (where a source prints it) and meaning,
   explanations, practice and a revision summary, plus regional alternatives, a dialogue, a cultural
   note and a listening step wherever the sources support them.
@@ -85,21 +96,24 @@ Fonts are self-hosted (Inter, Fraunces, Noto Sans Devanagari), so nothing is loa
 src/
   types/content.ts         Content schema (Expression, Lesson, Level, GrammarTopic, …)
   data/                    All course content, separate from the UI
-    sources.ts             Bibliography; every Garhwali form cites ids from here
-    vocabulary/            Words, phrases, sentences
+    courses.ts             The two courses; an id starting "ne-" belongs to Nepali
+    sources.ts             Bibliography; every form cites ids from here
+    vocabulary/            Garhwali words, phrases, sentences
+    nepali/                The whole Nepali course (vocabulary, grammar, dialogues, curriculum, variation)
     grammar/  conversations/  dialects/  curriculum/
   services/
     validateContent.ts     Integrity rules for the content
     exercises.ts           Generates exercises from lesson data (deterministic per attempt)
     srs.ts                 Spaced repetition
     progress.ts            XP, streaks, unlocking, mastery, badges
+    speech.ts              Picks a computer voice and speaks course text
   progress/                React context that persists progress to localStorage
   components/  pages/      UI
   tests/                   Vitest tests
 e2e/                       Playwright tests
 public/audio/              Audio manifest (empty) and how to add recordings
-research/                  Research notes and the content verification report
-scripts/                   Report generator
+research/                  Research notes, the content verification report and the Nepali word check
+scripts/                   Report generator; Nepali word list and Wiktionary check
 ```
 
 Exercises are generated from the content, so adding a word to a lesson’s `newItems` is enough for it to
@@ -111,7 +125,10 @@ be taught, practised, reviewed and tested. Words marked as near-synonyms (the `g
   findings, regional variation, conflicts between sources, and the limits of the research.
 - [`research/CONTENT_VERIFICATION.md`](research/CONTENT_VERIFICATION.md) — generated counts by confidence and
   label, and lists of the items that most need a native speaker.
-- The in-app **Sources** page lists every reference.
+- [`research/NEPALI_RESEARCH_NOTES.md`](research/NEPALI_RESEARCH_NOTES.md) and
+  [`research/NEPALI_WORD_CHECK.md`](research/NEPALI_WORD_CHECK.md) — the Nepali sources, and every Nepali word
+  looked up on Wiktionary (regenerate with `scripts/check-nepali-words.py`). Words no source shows were removed.
+- The in-app **Sources** page lists every reference for the course you are on.
 
 Rules the content follows: no invented translations or grammar; no Hindi presented as Garhwali without a
 Garhwali source; Devanagari only where a source prints it; regional forms are labelled with their area;
@@ -120,5 +137,5 @@ recorded review. These rules are enforced by `npm test`.
 
 ## Contributing
 
-Corrections, regional forms and recordings from Garhwali speakers are the most useful contributions. See
+Corrections, regional forms and recordings from Garhwali and Nepali speakers are the most useful contributions. See
 [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`public/audio/README.md`](public/audio/README.md).

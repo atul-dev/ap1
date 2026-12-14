@@ -1,10 +1,23 @@
 import { useRef, useState } from 'react';
 import { cx } from '../common/helpers';
 import { useAudio } from './AudioContext';
+import { SpeakButton } from './SpeakButton';
 
 /**
- * Plays an authentic recording if one exists. Otherwise it says so plainly —
- * the course never substitutes synthetic speech.
+ * The pronunciation control for an expression: a native-speaker recording
+ * when one exists, otherwise the clearly labelled computer voice, otherwise
+ * the "audio not yet available" marker.
+ */
+export function Pronounce({ expressionId, text, size = 'md' }: { expressionId: string; text: string | null; size?: 'sm' | 'md' | 'lg' }) {
+  const { get } = useAudio();
+  if (get(expressionId)) return <AudioButton expressionId={expressionId} size={size} />;
+  return <SpeakButton expressionId={expressionId} text={text} size={size} fallback={<AudioButton expressionId={expressionId} size={size} />} />;
+}
+
+/**
+ * Plays an authentic recording if one exists. Otherwise it says so plainly.
+ * Recordings and the computer voice are never mixed up: this button is only
+ * ever a real recording.
  */
 export function AudioButton({ expressionId, size = 'md' }: { expressionId: string; size?: 'sm' | 'md' | 'lg' }) {
   const { get, url } = useAudio();
@@ -21,8 +34,8 @@ export function AudioButton({ expressionId, size = 'md' }: { expressionId: strin
           'inline-flex shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-400 ring-1 ring-stone-200',
           dims,
         )}
-        title="Audio not yet available — no verified native-speaker recording yet"
-        aria-label="Audio not yet available"
+        title="No native-speaker recording yet"
+        aria-label="No native-speaker recording yet"
         role="img"
       >
         <SpeakerIcon muted />

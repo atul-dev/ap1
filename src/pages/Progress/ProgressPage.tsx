@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { Card, PageHeader, ProgressBar } from '../../components/common/ui';
 import { cx } from '../../components/common/helpers';
-import { levels } from '../../data/curriculum';
+import { levelsFor } from '../../data/curriculum';
+import { courseOfId } from '../../data/courses';
+import { useCourse } from '../../progress/useCourse';
 import { useProgress } from '../../progress/ProgressContext';
 import { badgeDefs, effectiveStreak, levelCompletion, localDate } from '../../services/progress';
 import { strength } from '../../services/srs';
@@ -9,11 +11,13 @@ import { useNow } from '../../utils/useNow';
 
 export function ProgressPage() {
   const { state } = useProgress();
+  const course = useCourse();
+  const levels = levelsFor(course.id);
   const now = useNow();
-  const cards = Object.values(state.cards);
+  const cards = Object.values(state.cards).filter((c) => courseOfId(c.id) === course.id);
   const buckets = { learning: 0, familiar: 0, strong: 0, new: 0 };
   for (const c of cards) buckets[strength(c)]++;
-  const lessonsDone = Object.values(state.lessons).filter((l) => l.completed).length;
+  const lessonsDone = Object.entries(state.lessons).filter(([id, l]) => courseOfId(id) === course.id && l.completed).length;
   const totalLessons = levels.reduce((n, l) => n + l.lessonIds.length, 0);
 
   // Last 28 days of activity.
@@ -25,7 +29,7 @@ export function ProgressPage() {
 
   return (
     <div className="space-y-8">
-      <PageHeader eyebrow="Progress" title="How far you have climbed" />
+      <PageHeader eyebrow={`Progress · ${course.name}`} title="How far you have climbed" />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
@@ -89,7 +93,7 @@ export function ProgressPage() {
       <section>
         <h2 className="text-2xl font-semibold">Badges</h2>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {badgeDefs.map((b) => {
+          {badgeDefs.filter((b) => !b.course || b.course === course.id).map((b) => {
             const has = state.badges.includes(b.id);
             return (
               <div key={b.id} className={cx('rounded-xl p-4 text-center ring-1', has ? 'bg-marigold-50 ring-marigold-200' : 'bg-white ring-stone-200 opacity-60')}>

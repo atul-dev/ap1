@@ -1,4 +1,4 @@
-# Security audit — Garhwali learning website
+# Security audit — Garhwali and Nepali learning website
 
 **Date:** 2026-12-13 · **Scope:** the whole repository (`atul-dev/ap1`), its dependencies, build output,
 CI configuration and GitHub hosting setup · **Method:** manual code review, plus the automated tools listed in
@@ -227,6 +227,23 @@ the `github-pages` environment. Concurrency is set so deployments cannot overlap
 
 ---
 
+## 10a. Update 2026-12-14: Nepali course and computer voice
+
+Re-reviewed after adding a second course (Nepali) and text-to-speech. No new critical, high or medium issues.
+
+| Area | Finding |
+| --- | --- |
+| Text-to-speech | Uses the browser's built-in Web Speech API (`speechSynthesis`). There is no network call from the app, no third-party script or service, and no API key. CSP is unchanged and needs no new source: speech synthesis is not governed by `connect-src`. Only course Devanagari from the bundled data is passed to `speak()`; the search box, imports and settings never reach it |
+| Privacy | See R-6: online voices supplied by some browsers send the spoken text to their vendor. Disclosed in Settings; on-device voices are preferred |
+| New settings | `course`, `speech` and `speechRate` are sanitised by `hydrate()` like every other field: unknown courses fall back to Garhwali, non-booleans to the default, and the rate is clamped to 0.5–1.2. Unit-tested with hostile values |
+| Storage | Still one `localStorage` key holding progress and preferences only. No personal data |
+| New content | Plain TypeScript data, rendered as text. `validateContent()` now also enforces that each course references only its own items, that Nepali items are in Devanagari and cite a Nepali source, and that each course has one level per number |
+| Research script | `scripts/check-nepali-words.py` is a developer tool that is never shipped. It calls `curl` with an argument list (no shell), with URL-quoted words, a timeout and an identifying user agent, and writes Markdown from the cache |
+| Scans re-run | `npm audit`: 0 vulnerabilities (no dependency was added). `detect-secrets` 1.5.0 on every changed and new file: no results. Sink search (`innerHTML`, `eval`, `new Function`, `document.write`): none. `oxlint --deny-warnings`: clean |
+| Tests | Vitest **46 passed** (16 new: course separation, Nepali content rules, cross-course progress, settings sanitising, voice choice, romanisation). Playwright **29 passed** on the production build under `/ap1/` (9 new, with the speech engine replaced by a recorder: course switching, Nepali lesson flow, the exact Nepali voice, the Hindi fallback labelled approximate, Garhwali always approximate, no button without a voice, turning the voice off, listen and repeat; the phone layout test now also covers Nepali pages) |
+
+---
+
 ## 11. Findings and remaining risks
 
 ### Fixed
@@ -258,3 +275,4 @@ the `github-pages` environment. Concurrency is set so deployments cannot overlap
 | R-3 | Low | Dependabot security updates disabled | Settings → Code security: enable Dependabot security updates |
 | R-4 | Info | Progress in `localStorage` can be edited by the user | No impact: nothing is shared or trusted server-side |
 | R-5 | Info | The default branch has an auto-generated name (`ccr-86e2686d-pvyfyv`) | Optionally rename it to `main` in Settings, then update the branch name in the three workflows |
+| R-6 | Info | Some browsers offer *online* computer voices (for example Chrome's "Google" voices). With one of those, the browser sends the text being spoken to the vendor's speech service | Only course text is ever spoken, never anything the learner typed, and nothing personal. On-device voices are preferred whenever both exist. Settings explains this and lets the learner turn the voice off |

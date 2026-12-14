@@ -6,7 +6,7 @@ export const basics = [
   expr({
     id: 'g-namaskar', group: 'hello',
     english: 'Hello / greetings (respectful)',
-    garhwali: 'नमस्कार',
+    native: 'नमस्कार',
     romanization: 'namaskār',
     pronunciation: 'nuh-mus-KAAR',
     partOfSpeech: 'interjection',
@@ -19,7 +19,7 @@ export const basics = [
   expr({
     id: 'g-semanya', group: 'hello',
     english: 'Respectful greeting (traditional)',
-    garhwali: 'सेमन्या',
+    native: 'सेमन्या',
     romanization: 'semanyā',
     pronunciation: 'say-mun-YAA',
     sourceSpellings: ['सेमन्या (semanyā)', 'सैमन्या'],
@@ -34,7 +34,7 @@ export const basics = [
   expr({
     id: 'g-siwasaunli', group: 'hello',
     english: 'Greetings / farewell (traditional)',
-    garhwali: 'सिवासौँळी',
+    native: 'सिवासौँळी',
     romanization: 'siwāsauṁḷī',
     pronunciation: 'see-waa-SAUN-lee (the l is retroflex: tongue curled back)',
     sourceSpellings: ['सिवासौँळी (siwāsāṅlī)'],
@@ -49,7 +49,7 @@ export const basics = [
   expr({
     id: 'g-dhakuli', group: 'hello',
     english: 'Greetings / farewell (alternative)',
-    garhwali: 'ढकुली',
+    native: 'ढकुली',
     romanization: 'ḍhakulī',
     pronunciation: 'DHUH-koo-lee (retroflex dh)',
     partOfSpeech: 'interjection',
@@ -92,7 +92,7 @@ export const basics = [
     id: 'g-syava-lagana', group: 'hello',
     kind: 'phrase',
     english: 'to offer one’s respects (the act of greeting)',
-    garhwali: 'स्यवा लगाना',
+    native: 'स्यवा लगाना',
     romanization: 'syawā lagānā',
     category: 'greetings',
     usage: 'Describes greeting someone respectfully. The source says the expression is now uncommon.',
@@ -105,7 +105,7 @@ export const basics = [
     id: 'g-acchi-baat', group: 'hello',
     kind: 'phrase',
     english: 'Goodbye / all right then',
-    garhwali: 'अच्छी बात',
+    native: 'अच्छी बात',
     romanization: 'achchhī bāt',
     literal: 'good thing',
     category: 'greetings',
@@ -119,7 +119,7 @@ export const basics = [
   expr({
     id: 'c-ho',
     english: 'yes',
-    garhwali: 'हो',
+    native: 'हो',
     romanization: 'ho',
     pronunciation: 'like "ho" in "hope", without the w-glide',
     category: 'courtesy',
@@ -130,7 +130,7 @@ export const basics = [
   expr({
     id: 'c-na',
     english: 'no',
-    garhwali: 'ना / नी',
+    native: 'ना / नी',
     romanization: 'nā / nī',
     category: 'courtesy',
     usage: 'nī is also the word that makes sentences negative ("not").',
@@ -142,7 +142,7 @@ export const basics = [
     id: 'c-chhama',
     kind: 'phrase',
     english: 'Sorry / excuse me',
-    garhwali: 'छमा करा',
+    native: 'छमा करा',
     romanization: 'chhamā karā',
     literal: 'forgive (please)',
     sourceSpellings: ['क्षमा/अक्छमा/छमा करा'],
@@ -154,7 +154,7 @@ export const basics = [
   expr({
     id: 'c-dhanyavad',
     english: 'thank you',
-    garhwali: 'धन्यवाद',
+    native: 'धन्यवाद',
     romanization: 'dhanyawād',
     category: 'courtesy',
     usage: 'A Sanskrit-derived word understood across India.',
@@ -224,7 +224,7 @@ export const basics = [
     id: 'p-mi-bhallu-chho', group: 'fine',
     kind: 'sentence',
     english: 'I am well.',
-    garhwali: 'मी भल्लु छो',
+    native: 'मी भल्लु छो',
     romanization: 'mī bhallu chho.',
     literal: 'I well am',
     category: 'everyday',
@@ -238,7 +238,7 @@ export const basics = [
   expr({
     id: 'w-naun',
     english: 'name',
-    garhwali: 'नौं',
+    native: 'नौं',
     romanization: 'nauṁ',
     pronunciation: 'naun, with a nasal vowel (no full n sound)',
     sourceSpellings: ['नौं', 'nãũ'],
@@ -280,7 +280,7 @@ export const basics = [
   expr({
     id: 'q-kya',
     english: 'what',
-    garhwali: 'क्या',
+    native: 'क्या',
     romanization: 'kyā',
     sourceSpellings: ['क्या (kyā)', 'कि (ki)'],
     partOfSpeech: 'question word',
@@ -293,7 +293,7 @@ export const basics = [
   expr({
     id: 'q-ku',
     english: 'who',
-    garhwali: 'कु',
+    native: 'कु',
     romanization: 'ku',
     partOfSpeech: 'question word',
     category: 'questions',
@@ -305,7 +305,7 @@ export const basics = [
   expr({
     id: 'q-kakh',
     english: 'where',
-    garhwali: 'कख',
+    native: 'कख',
     romanization: 'kakh',
     sourceSpellings: ['कख (kakh)', 'कनै (kanai)', 'कखम (kakham)'],
     partOfSpeech: 'question word',
@@ -318,7 +318,7 @@ export const basics = [
   expr({
     id: 'q-kab',
     english: 'when',
-    garhwali: 'कब',
+    native: 'कब',
     romanization: 'kab',
     sourceSpellings: ['कब (kab)', 'कब्बि (kabbi)', 'कैबेर (kaiber)', 'कैबर (kaibar)'],
     partOfSpeech: 'question word',
@@ -330,7 +330,7 @@ export const basics = [
   expr({
     id: 'q-kan',
     english: 'how / what kind of',
-    garhwali: 'कन',
+    native: 'कन',
     romanization: 'kan',
     sourceSpellings: ['कन (kan)', 'कनु (kanu)'],
     partOfSpeech: 'question word',
@@ -354,7 +354,7 @@ export const basics = [
   expr({
     id: 'w-yakh',
     english: 'here',
-    garhwali: 'यख',
+    native: 'यख',
     romanization: 'yakh',
     partOfSpeech: 'adverb',
     category: 'questions',
@@ -365,7 +365,7 @@ export const basics = [
   expr({
     id: 'w-wakh',
     english: 'there',
-    garhwali: 'वख',
+    native: 'वख',
     romanization: 'wakh',
     sourceSpellings: ['वख (vakh)', 'wakh'],
     partOfSpeech: 'adverb',
@@ -379,7 +379,7 @@ export const basics = [
   expr({
     id: 'pr-mi',
     english: 'I',
-    garhwali: 'मि',
+    native: 'मि',
     romanization: 'mi',
     sourceSpellings: ['मि (mi)', 'मी (mī)', 'Me', 'Mi'],
     partOfSpeech: 'pronoun',
@@ -392,7 +392,7 @@ export const basics = [
   expr({
     id: 'pr-tu', group: 'you',
     english: 'you (informal, one person)',
-    garhwali: 'तू',
+    native: 'तू',
     romanization: 'tū',
     sourceSpellings: ['तू (tū)', 'तु'],
     partOfSpeech: 'pronoun',
@@ -405,7 +405,7 @@ export const basics = [
   expr({
     id: 'pr-tum', group: 'you',
     english: 'you (polite, or more than one person)',
-    garhwali: 'तुम',
+    native: 'तुम',
     romanization: 'tum',
     partOfSpeech: 'pronoun',
     category: 'pronouns',
@@ -417,7 +417,7 @@ export const basics = [
   expr({
     id: 'pr-wu', group: 'he-she',
     english: 'he / she / that',
-    garhwali: 'वु',
+    native: 'वु',
     romanization: 'wu',
     sourceSpellings: ['वु (vu)', 'Wu'],
     partOfSpeech: 'pronoun',
@@ -442,7 +442,7 @@ export const basics = [
   expr({
     id: 'pr-yu',
     english: 'this',
-    garhwali: 'यू',
+    native: 'यू',
     romanization: 'yū',
     sourceSpellings: ['यू (yū)', 'या (yā)'],
     partOfSpeech: 'pronoun',
@@ -454,7 +454,7 @@ export const basics = [
   expr({
     id: 'pr-ham', group: 'we',
     english: 'we',
-    garhwali: 'हम',
+    native: 'हम',
     romanization: 'ham',
     partOfSpeech: 'pronoun',
     category: 'pronouns',
@@ -466,7 +466,7 @@ export const basics = [
   expr({
     id: 'pr-ami', group: 'we',
     english: 'we (alternative form)',
-    garhwali: 'आमि',
+    native: 'आमि',
     romanization: 'āmi',
     partOfSpeech: 'pronoun',
     category: 'pronouns',
@@ -479,7 +479,7 @@ export const basics = [
   expr({
     id: 'pr-myaru',
     english: 'my',
-    garhwali: 'म्यारू',
+    native: 'म्यारू',
     romanization: 'myāru / myār',
     sourceSpellings: ['म्यारू', 'म्यर', 'Myar', 'Myaar'],
     partOfSpeech: 'possessive',
@@ -491,7 +491,7 @@ export const basics = [
   expr({
     id: 'pr-tyar', group: 'your',
     english: 'your (informal)',
-    garhwali: 'त्यारो',
+    native: 'त्यारो',
     romanization: 'tyār / tyāro',
     sourceSpellings: ['त्यारो', 'tyār', 'Tyar', 'Tyaar'],
     partOfSpeech: 'possessive',
@@ -503,7 +503,7 @@ export const basics = [
   expr({
     id: 'pr-tumar', group: 'your',
     english: 'your (polite / plural)',
-    garhwali: 'तुमरु',
+    native: 'तुमरु',
     romanization: 'tumaru / tumārā / tumārī',
     sourceSpellings: ['तुमरु', 'तुमुर', 'tumara', 'Tumari'],
     partOfSpeech: 'possessive',
@@ -516,7 +516,7 @@ export const basics = [
   expr({
     id: 'pr-hamar',
     english: 'our',
-    garhwali: 'हमर',
+    native: 'हमर',
     romanization: 'hamar',
     sourceSpellings: ['हमर', 'हम्रो', 'हमारो'],
     partOfSpeech: 'possessive',
@@ -528,7 +528,7 @@ export const basics = [
   expr({
     id: 'pr-mithai',
     english: 'to me',
-    garhwali: 'मिथै',
+    native: 'मिथै',
     romanization: 'mithai / mi tai',
     sourceSpellings: ['मिथै', 'मिखण', 'mi tai'],
     partOfSpeech: 'pronoun + postposition',

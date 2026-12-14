@@ -3,7 +3,9 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useAudio } from '../../components/audio/AudioContext';
 import { ButtonLink, Card, EmptyState, PageHeader } from '../../components/common/ui';
 import { ExerciseRunner, type RunResult } from '../../components/exercises/ExerciseRunner';
-import { levelById } from '../../data/curriculum';
+import { levelById, levelsFor } from '../../data/curriculum';
+import { courseOfId } from '../../data/courses';
+import { useCourse, useFollowCourse } from '../../progress/useCourse';
 import { categoryLabels, expressionById } from '../../data/vocabulary';
 import { useProgress } from '../../progress/ProgressContext';
 import { generateItemPractice, generateLevelAssessment } from '../../services/exercises';
@@ -16,10 +18,12 @@ import { useNow } from '../../utils/useNow';
 
 export function PracticePage() {
   const { state } = useProgress();
+  const course = useCourse();
   const now = useNow();
-  const due = dueCards(state.cards, now);
-  const weak = weakCards(state.cards);
-  const learnedIds = Object.keys(state.cards);
+  const mine = (c: { id: string }) => courseOfId(c.id) === course.id;
+  const due = dueCards(state.cards, now).filter(mine);
+  const weak = weakCards(state.cards).filter(mine);
+  const learnedIds = Object.keys(state.cards).filter((id) => courseOfId(id) === course.id);
   const byCategory = learnedIds.reduce<Record<string, number>>((acc, id) => {
     const c = expressionById[id]?.category;
     if (c) acc[c] = (acc[c] ?? 0) + 1;
@@ -28,7 +32,7 @@ export function PracticePage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Practice" title="Keep your Garhwali fresh">
+      <PageHeader eyebrow="Practice" title={`Keep your ${course.name} fresh`}>
         Spaced review brings back each word just before you are likely to forget it. Words you get wrong come back sooner.
       </PageHeader>
 
@@ -84,6 +88,7 @@ export function PracticeSessionPage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const { state, completeReview } = useProgress();
+  const course = useCourse();
   const { audioIds } = useAudio();
   const mode = params.get('mode') ?? 'review';
   const category = params.get('category');
@@ -92,17 +97,19 @@ export function PracticeSessionPage() {
 
   const now = useNow();
   const ids = useMemo(() => {
-    if (mode === 'weak') return weakCards(state.cards).map((c) => c.id);
+    const mine = (id: string) => courseOfId(id) === course.id;
+    if (mode === 'weak') return weakCards(state.cards).map((c) => c.id).filter(mine);
     if (mode === 'category')
       return Object.keys(state.cards)
-        .filter((id) => expressionById[id]?.category === category)
+        .filter((id) => mine(id) && expressionById[id]?.category === category)
         .slice(0, 15);
     return dueCards(state.cards, now)
+      .filter((c) => mine(c.id))
       .slice(0, 15)
       .map((c) => c.id);
     // Freeze the item list for the session.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, category, round]);
+  }, [mode, category, round, course.id]);
 
   const exercises = useMemo(
     () => generateItemPractice(ids, { audioIds, seed: `${mode}-${category}-${round}-${ids.join()}` }),
@@ -164,6 +171,7 @@ export function AssessmentPage() {
   const { state, completeAssessment } = useProgress();
   const { audioIds } = useAudio();
   const level = levelById[levelId];
+  useFollowCourse(levelId, !!level);
   const [attempt, setAttempt] = useState(() => state.levels[levelId]?.attempts ?? 0);
   const [result, setResult] = useState<(RunResult & { passed: boolean; xpGained: number; newBadges: string[] }) | null>(null);
   const exercises = useMemo(
@@ -185,7 +193,7 @@ export function AssessmentPage() {
     );
   }
   if (result) {
-    const nextLevel = `level-${level.number + 1}`;
+    const nextLevel = levelsFor(courseOfId(level.id))[level.number + 1]?.id ?? '';
     return (
       <ResultScreen
         title={`Level ${level.number} test`}

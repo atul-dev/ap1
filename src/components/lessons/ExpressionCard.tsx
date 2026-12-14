@@ -7,25 +7,27 @@ import type { Expression } from '../../types/content';
 import { displayRoman } from '../../utils/romanization';
 import { safeExternalUrl } from '../../utils/safeUrl';
 import { useRoman } from './useRoman';
-import { AudioButton } from '../audio/AudioButton';
+import { Pronounce } from '../audio/AudioButton';
+import { courseOfId } from '../../data/courses';
 import { ConfidenceBadge, LabelBadge, VerifiedBadge } from '../common/ui';
 import { cx } from '../common/helpers';
 
 
-/** Large Garhwali display: Devanagari (if attested and enabled) plus romanisation. */
-export function GarhwaliText({ expr, size = 'md' }: { expr: Expression; size?: 'md' | 'lg' | 'xl' }) {
+/** Large target-language display: Devanagari (if attested and enabled) plus romanisation. */
+export function NativeText({ expr, size = 'md' }: { expr: Expression; size?: 'md' | 'lg' | 'xl' }) {
   const { state } = useProgress();
   const roman = displayRoman(expr.romanization, state.settings.romanization);
-  const showDeva = state.settings.showDevanagari && expr.garhwali;
+  const showDeva = state.settings.showDevanagari && expr.native;
   const romanSize = size === 'xl' ? 'text-3xl sm:text-4xl' : size === 'lg' ? 'text-2xl' : 'text-lg';
+  const lang = courseOfId(expr.id) === 'nepali' ? 'ne' : 'gbm';
   return (
-    <div lang="gbm">
-      <div className={cx('font-semibold text-pine-800', romanSize)} lang="gbm-Latn">
+    <div lang={lang}>
+      <div className={cx('font-semibold text-pine-800', romanSize)} lang={`${lang}-Latn`}>
         {roman}
       </div>
       {showDeva && (
-        <div className={cx('deva text-stone-600', size === 'md' ? 'text-base' : 'text-xl')} lang="gbm-Deva">
-          {expr.garhwali}
+        <div className={cx('deva text-stone-600', size === 'md' ? 'text-base' : 'text-xl')} lang={`${lang}-Deva`}>
+          {expr.native}
         </div>
       )}
     </div>
@@ -61,16 +63,16 @@ export function SourceList({ ids }: { ids: string[] }) {
   );
 }
 
-/** The standard presentation of a Garhwali item: text, meaning, labels and provenance. */
+/** The standard presentation of a course item: text, meaning, labels and provenance. */
 export function ExpressionCard({ expr, compact = false }: { expr: Expression; compact?: boolean }) {
   const [open, setOpen] = useState(false);
   const roman = useRoman();
   return (
     <article className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-200/70 sm:p-5" data-testid="expression-card">
       <div className="flex items-start gap-3">
-        <AudioButton expressionId={expr.id} />
+        <Pronounce expressionId={expr.id} text={expr.native} />
         <div className="min-w-0 flex-1">
-          <GarhwaliText expr={expr} size={compact ? 'md' : 'lg'} />
+          <NativeText expr={expr} size={compact ? 'md' : 'lg'} />
           <p className="mt-1 text-stone-800">{expr.english}</p>
           {expr.literal && expr.kind === 'sentence' && (
             <p className="mt-0.5 text-sm italic text-stone-500">Literally: {roman(expr.literal)}</p>
@@ -103,7 +105,7 @@ export function ExpressionCard({ expr, compact = false }: { expr: Expression; co
               <span className="text-stone-600">{expr.sourceSpellings.join(' · ')}</span>
             </p>
           ) : null}
-          {!expr.garhwali && (
+          {!expr.native && (
             <p className="text-stone-500">No source consulted printed this in Devanagari, so none is shown.</p>
           )}
           {expr.alternatives?.length ? (

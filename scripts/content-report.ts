@@ -4,12 +4,19 @@
  * so its numbers always match what the app actually teaches.
  */
 import { writeFileSync } from 'node:fs';
-import { lessons, levels } from '../src/data/curriculum';
-import { conversations } from '../src/data/conversations';
-import { grammarTopics } from '../src/data/grammar';
-import { sources } from '../src/data/sources';
-import { expressions } from '../src/data/vocabulary';
+import { lessonsFor, levelsFor } from '../src/data/curriculum';
+import { conversationsFor } from '../src/data/conversations';
+import { grammarFor } from '../src/data/grammar';
+import { sources as allSources } from '../src/data/sources';
+import { expressionsFor } from '../src/data/vocabulary';
 import { validateContent } from '../src/services/validateContent';
+// This report covers the Garhwali course; the Nepali course has research/NEPALI_WORD_CHECK.md.
+const expressions = expressionsFor('garhwali');
+const lessons = lessonsFor('garhwali');
+const levels = levelsFor('garhwali');
+const conversations = conversationsFor('garhwali');
+const grammarTopics = grammarFor('garhwali');
+const sources = allSources.filter((s) => s.course !== 'nepali');
 import audio from '../public/audio/manifest.json' with { type: 'json' };
 
 const by = <T, K extends string>(xs: T[], f: (x: T) => K) =>
@@ -23,7 +30,7 @@ const taught = new Set(lessons.flatMap((l) => l.newItems));
 const conf = by(expressions, (e) => e.confidence);
 const labels = by(expressions, (e) => e.label);
 const kinds = by(expressions, (e) => e.kind);
-const withDeva = expressions.filter((e) => e.garhwali).length;
+const withDeva = expressions.filter((e) => e.native).length;
 const singleSource = expressions.filter((e) => e.sources.length === 1);
 const low = expressions.filter((e) => e.confidence === 'low');
 const flagged = expressions.filter((e) => e.flags?.length);

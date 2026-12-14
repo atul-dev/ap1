@@ -41,8 +41,12 @@ export function ButtonLink({
   );
 }
 
-export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cx('rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200/70', className)}>{children}</div>;
+export function Card({ className, children, id }: { className?: string; children: ReactNode; id?: string }) {
+  return (
+    <div id={id} className={cx('scroll-mt-24 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200/70', className)}>
+      {children}
+    </div>
+  );
 }
 
 export function PageHeader({

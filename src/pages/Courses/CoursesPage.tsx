@@ -1,5 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
-import { lessonById, levelById, levels } from '../../data/curriculum';
+import { lessonById, levelById, levelsFor } from '../../data/curriculum';
+import { courses, courseOfId } from '../../data/courses';
+import { useCourse, useFollowCourse } from '../../progress/useCourse';
 import { ButtonLink, Card, PageHeader, ProgressBar } from '../../components/common/ui';
 import { cx } from '../../components/common/helpers';
 import { useProgress } from '../../progress/ProgressContext';
@@ -14,9 +16,11 @@ import { NotFoundPage } from '../NotFoundPage';
 
 export function CoursesPage() {
   const { state } = useProgress();
+  const course = useCourse();
+  const levels = levelsFor(course.id);
   return (
     <div>
-      <PageHeader eyebrow="Course" title="Your path through Garhwali">
+      <PageHeader eyebrow={`${course.name} course`} title={`Your path through ${course.name}`}>
         Ten levels, from the first sounds to fluency practice. Each level ends with a short test; pass it to unlock the next.
       </PageHeader>
       <ol className="relative space-y-4 before:absolute before:bottom-6 before:left-6 before:top-6 before:w-0.5 before:bg-stone-200 sm:before:left-8">
@@ -70,17 +74,19 @@ export function LevelPage() {
   const { levelId = '' } = useParams();
   const { state } = useProgress();
   const level = levelById[levelId];
+  useFollowCourse(levelId, !!level);
   if (!level) return <NotFoundPage />;
   const unlocked = isLevelUnlocked(state, level.id);
   const assessmentOpen = isAssessmentAvailable(state, level.id);
-  const prev = levels[level.number - 1];
+  const course = courses[courseOfId(level.id)];
+  const prev = levelsFor(course.id)[level.number - 1];
 
   return (
     <div>
       <Link to="/courses" className="text-sm font-semibold text-pine-700">
         ← All levels
       </Link>
-      <PageHeader eyebrow={`Level ${level.number}`} title={level.title}>
+      <PageHeader eyebrow={`${course.name} · Level ${level.number}`} title={level.title}>
         <p>
           <strong>Goal:</strong> {level.goal}
         </p>
@@ -90,7 +96,7 @@ export function LevelPage() {
       {!unlocked && prev && (
         <div className="mb-6 rounded-xl bg-marigold-50 p-4 text-sm ring-1 ring-marigold-200">
           🔒 Pass the <Link to={`/courses/${prev.id}`} className="font-semibold underline">Level {prev.number} test</Link> to unlock this level.
-          You can preview lessons below. Already know some Garhwali? You can open every level in{' '}
+          You can preview lessons below. Already know some {course.name}? You can open every level in{' '}
           <Link to="/settings" className="font-semibold underline">Settings</Link>.
         </div>
       )}
@@ -153,7 +159,7 @@ export function LevelPage() {
         <section className="mt-8 rounded-2xl border-2 border-dashed border-stone-200 p-5">
           <h2 className="text-lg font-semibold">Planned for this level — needs native-speaker input</h2>
           <p className="mt-1 text-sm text-stone-600">
-            These topics are part of the intended curriculum but are not taught yet, because reliable Garhwali material for them was not found during
+            These topics are part of the intended curriculum but are not taught yet, because reliable {course.name} material for them was not found during
             research. They will be added once speakers contribute and review examples.
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">

@@ -122,7 +122,7 @@ const level0: Lesson[] = [
       },
       {
         type: 'caution',
-        text: 'Authentic recordings are not available yet, so the course shows "Audio not yet available" instead of using a computer voice. If you can, ask a Garhwali speaker to say the practice words for you.',
+        text: 'Authentic recordings are not available yet. No device has a Garhwali computer voice, so the 〰 button reads the Devanagari with a Hindi voice and is labelled "approx.": it gets most sounds close, but not Garhwali intonation or vowel length. Trust the written pronunciation hints and, above all, a Garhwali speaker over it.',
       },
     ],
     exercises: [

@@ -1,11 +1,13 @@
 import type { Conversation } from '../../types/content';
+import { courseOfId, type CourseId } from '../courses';
+import { nepaliConversations } from '../nepali/conversations';
 
 /**
  * Every line below is an attested expression. The dialogues themselves are
  * ASSEMBLED by the course to show how the lines fit together; they are not
  * transcripts of recorded speech. This is shown to learners on every dialogue.
  */
-export const conversations: Conversation[] = [
+const garhwaliConversations: Conversation[] = [
   {
     id: 'cv-meeting',
     title: 'Meeting someone new',
@@ -65,6 +67,12 @@ export const conversations: Conversation[] = [
     ],
   },
 ];
+
+export const conversations: Conversation[] = [...garhwaliConversations, ...nepaliConversations];
+
+export function conversationsFor(course: CourseId): Conversation[] {
+  return conversations.filter((c) => courseOfId(c.id) === course);
+}
 
 export const conversationById: Record<string, Conversation> = Object.fromEntries(
   conversations.map((c) => [c.id, c]),

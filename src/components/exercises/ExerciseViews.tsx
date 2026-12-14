@@ -10,11 +10,11 @@ import type {
   OrderExercise,
 } from '../../types/content';
 import { hashString, mulberry32, shuffle } from '../../utils/random';
-import { AudioButton } from '../audio/AudioButton';
+import { AudioButton, Pronounce } from '../audio/AudioButton';
 import { Button } from '../common/ui';
 import { cx } from '../common/helpers';
 import { DialogueView } from '../lessons/Blocks';
-import { GarhwaliText } from '../lessons/ExpressionCard';
+import { NativeText } from '../lessons/ExpressionCard';
 import { useRoman } from '../lessons/useRoman';
 
 export interface ViewProps<T> {
@@ -91,10 +91,10 @@ export function ChoiceView({ exercise, answered, onAnswer }: ViewProps<ChoiceExe
       <h2 className="text-xl font-semibold">{exercise.prompt}</h2>
       {focus && (
         <div className="flex items-center gap-3 rounded-2xl bg-white p-5 ring-1 ring-stone-200">
-          {exercise.focus!.show === 'garhwali' ? (
+          {exercise.focus!.show === 'native' ? (
             <>
-              <AudioButton expressionId={focus.id} />
-              <GarhwaliText expr={focus} size="xl" />
+              <Pronounce expressionId={focus.id} text={focus.native} />
+              <NativeText expr={focus} size="xl" />
             </>
           ) : (
             <p className="text-2xl font-semibold text-stone-900">{focus.english}</p>
@@ -260,7 +260,7 @@ export function MatchView({ exercise, answered, onAnswer }: ViewProps<MatchExerc
   return (
     <div className="space-y-5">
       <h2 className="text-xl font-semibold">{exercise.prompt}</h2>
-      <p className="text-sm text-stone-500">Tap a Garhwali word, then its meaning.</p>
+      <p className="text-sm text-stone-500">Tap a word, then its meaning.</p>
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-2">
           {lefts.map((l) => (
@@ -328,7 +328,7 @@ export function DialogueChoiceView({ exercise, answered, onAnswer }: ViewProps<D
           const e = expressionById[id];
           return (
             <span className="block">
-              <GarhwaliText expr={e} />
+              <NativeText expr={e} />
               {answered && <span className="block text-sm font-normal text-stone-500">{e.english}</span>}
             </span>
           );

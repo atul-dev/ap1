@@ -1,7 +1,9 @@
 # Contributing
 
-This course is only as good as its Garhwali. The most valuable contribution is a **native speaker’s
-review** of what is already here. Code changes are welcome too.
+These courses are only as good as their Garhwali and Nepali. The most valuable contribution is a **native
+speaker’s review** of what is already here. Code changes are welcome too. The Nepali course lives entirely in
+`src/data/nepali/`; every Nepali id starts with `ne-`, and its sources are listed in
+`research/NEPALI_RESEARCH_NOTES.md`.
 
 ## 1. Reviewing or correcting content
 

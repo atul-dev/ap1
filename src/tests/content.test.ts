@@ -100,8 +100,10 @@ describe('audio manifest', () => {
 describe('spot-the-mistake exercises', () => {
   it('show real forms and exactly one wrong meaning', async () => {
     const { expressions: all } = await import('../data/vocabulary');
-    const byRoman = new Map(all.map((e) => [e.romanization, e]));
+    const { courseOfId } = await import('../data/courses');
     for (const l of lessons) {
+      // Romanised forms can coincide across courses (Garhwali and Nepali "ho").
+      const byRoman = new Map(all.filter((e) => courseOfId(e.id) === courseOfId(l.id)).map((e) => [e.romanization, e]));
       const m = generateLessonExercises(l).find((x) => x.id.startsWith('auto-mistake'));
       if (!m || m.type !== 'choice') continue;
       const wrong = m.options.filter((o) => {

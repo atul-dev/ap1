@@ -2,20 +2,31 @@ import { Link, useParams } from 'react-router-dom';
 import { GrammarTopicView } from '../../components/lessons/Blocks';
 import { ConfidenceBadge, Notice, PageHeader } from '../../components/common/ui';
 import { lessons } from '../../data/curriculum';
-import { grammarById, grammarTopics } from '../../data/grammar';
+import { grammarById, grammarFor } from '../../data/grammar';
+import { courseOfId } from '../../data/courses';
+import { useCourse, useFollowCourse } from '../../progress/useCourse';
 import { NotFoundPage } from '../NotFoundPage';
 
 export function GrammarPage() {
+  const course = useCourse();
+  const grammarTopics = grammarFor(course.id);
   return (
     <div>
-      <PageHeader eyebrow="Grammar" title="How Garhwali works">
+      <PageHeader eyebrow="Grammar" title={`How ${course.name} works`}>
         Short, example-led notes. Each one is built from sentences found in sources and says honestly what is not yet documented.
       </PageHeader>
       <div className="mb-6">
-        <Notice tone="info">
-          Garhwali grammar is described here as <strong>patterns observed in sources</strong>, not as rules from a reference grammar. Published
-          grammars (for example by Govind Chatak, the Benjwals, or Prem Mohan Dobhal) were not available for this edition.
-        </Notice>
+        {course.id === 'garhwali' ? (
+          <Notice tone="info">
+            Garhwali grammar is described here as <strong>patterns observed in sources</strong>, not as rules from a reference grammar. Published
+            grammars (for example by Govind Chatak, the Benjwals, or Prem Mohan Dobhal) were not available for this edition.
+          </Notice>
+        ) : (
+          <Notice tone="info">
+            Nepali has a standard written form and published reference grammars. These notes follow the forms of standard Nepali as summarised in
+            the sources cited on each topic; spoken Nepali, and the western dialects, can differ.
+          </Notice>
+        )}
       </div>
       <ol className="grid gap-3 md:grid-cols-2">
         {grammarTopics.map((g, i) => (
@@ -40,7 +51,9 @@ export function GrammarPage() {
 export function GrammarTopicPage() {
   const { topicId = '' } = useParams();
   const topic = grammarById[topicId];
+  useFollowCourse(topicId, !!topic);
   if (!topic) return <NotFoundPage />;
+  const grammarTopics = grammarFor(courseOfId(topic.id));
   const idx = grammarTopics.indexOf(topic);
   const prev = grammarTopics[idx - 1];
   const next = grammarTopics[idx + 1];

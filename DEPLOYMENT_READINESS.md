@@ -1,6 +1,6 @@
 # Deployment readiness — GitHub Pages
 
-**Date:** 2026-12-13 · **Target:** `https://atul-dev.github.io/ap1/` · **Details:** [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md)
+**Date:** 2026-12-13, updated 2026-12-14 for the Nepali course and computer voice · **Target:** `https://atul-dev.github.io/ap1/` · **Details:** [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md)
 
 ## Mandatory gate
 
@@ -9,9 +9,9 @@
 | 1 | No unresolved critical vulnerabilities | ✅ Pass | None found. `npm audit`: 0 |
 | 2 | No unresolved high-severity vulnerabilities | ✅ Pass | None found. `npm audit --audit-level=high` passes |
 | 3 | No exposed secrets | ✅ Pass | `detect-secrets` and history search found none. No secrets are used anywhere |
-| 4 | Production build succeeds | ✅ Pass | `npm run build`: 16 precached files, ~890 KB, no source maps |
+| 4 | Production build succeeds | ✅ Pass | `npm run build`: 16 precached files, ~1.0 MB, no source maps |
 | 5 | TypeScript checks pass | ✅ Pass | `tsc -b`: no errors |
-| 6 | Core functionality works | ✅ Pass | 30 unit and 20 browser tests on the production build served under `/ap1/` |
+| 6 | Core functionality works | ✅ Pass | 46 unit and 29 browser tests on the production build served under `/ap1/` (both courses, the computer voice with a stubbed speech engine, phone layout) |
 | 7 | GitHub Actions workflow is secure | ✅ Pass | Least-privilege permissions, SHA-pinned official actions, no `pull_request_target`, no secrets. `actionlint` and `zizmor` are clean |
 | 8 | Repository contains no sensitive information | ✅ Pass | See audit §7 |
 | 9 | Static hosting compatibility confirmed | ✅ Pass | Relative base, hash routing, `404.html`, offline reload. All tested under a sub-path |
@@ -27,18 +27,21 @@ These are all low or informational. Details are in `SECURITY_AUDIT.md` §11.
 
 - GitHub Pages cannot send custom headers. The CSP is delivered via `<meta>` (no `frame-ancestors` or reporting), and clickjacking is handled by a script-based frame guard.
 - The default branch has no protection rules, and Dependabot security updates are off. Both are owner settings this session could not change.
+- Some browsers' online computer voices send the spoken course text to the browser vendor (R-6). It is disclosed in Settings and can be turned off.
 - CodeQL found one issue in a build-time script (fixed, SEC-15). It now reports 0 results, and any future high or critical result fails CI.
 
-## Build and test status (local, clean `npm ci --ignore-scripts`)
+## Build and test status (local)
+
+Re-run on 2026-12-14 after adding the Nepali course and text-to-speech. No dependency was added; see `SECURITY_AUDIT.md` §10a.
 
 | Step | Result |
 | --- | --- |
 | `npm audit --audit-level=high` | 0 vulnerabilities |
 | `npm run lint` (`--deny-warnings`) | 0 warnings |
 | `tsc -b` | Pass |
-| `npm test` | 30 / 30 passed |
+| `npm test` | 46 / 46 passed |
 | `npm run build` | Pass |
-| `npm run test:e2e` | 20 / 20 passed |
+| `npm run test:e2e` | 29 / 29 passed |
 
 ## Deployment prerequisite
 

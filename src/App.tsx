@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AudioProvider } from './components/audio/AudioContext';
+import { SpeechProvider } from './components/audio/SpeechContext';
 import { AppShell } from './components/layout/AppShell';
 import { AboutPage, MorePage, SourcesPage } from './pages/About/AboutPages';
 import { ConversationPage, ConversationsPage } from './pages/Conversations/ConversationsPages';
@@ -36,6 +37,7 @@ export default function App() {
   return (
     <ProgressProvider>
       <AudioProvider>
+        <SpeechProvider>
         <HashRouter>
           <AppShell>
             <Routes>
@@ -65,6 +67,7 @@ export default function App() {
             </Routes>
           </AppShell>
         </HashRouter>
+        </SpeechProvider>
       </AudioProvider>
     </ProgressProvider>
   );

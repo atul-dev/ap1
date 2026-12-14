@@ -1,6 +1,7 @@
 import { conversationById } from '../data/conversations';
 import { lessonById, levelById } from '../data/curriculum';
-import { expressionById, expressions } from '../data/vocabulary';
+import { expressionById, expressionsFor } from '../data/vocabulary';
+import { courseOfId, type CourseId } from '../data/courses';
 import type {
   ChoiceExercise,
   DialogueExercise,
@@ -46,7 +47,8 @@ function similarTile(a: string, b: string): boolean {
 
 /** Distractor candidates: same kind and category first, then same kind. */
 function distractorPool(target: Expression): Expression[] {
-  const others = expressions.filter(
+  // Never mix languages: wrong answers come from the target's own course.
+  const others = expressionsFor(courseOfId(target.id)).filter(
     (e) => e.id !== target.id && e.english !== target.english && !sameGroup(e, target),
   );
   const sameCat = others.filter((e) => e.category === target.category && e.kind === target.kind);
@@ -74,7 +76,7 @@ export function meaningChoice(target: Expression, rand: () => number, idSuffix =
     type: 'choice',
     id: `auto-g2e-${target.id}${idSuffix}`,
     prompt: 'What does this mean?',
-    focus: { expressionId: target.id, show: 'garhwali' },
+    focus: { expressionId: target.id, show: 'native' },
     options,
     answer: target.english,
     practises: [target.id],
@@ -123,17 +125,17 @@ export function orderExercise(target: Expression): OrderExercise | null {
 }
 
 /** Single-word tiles that appear anywhere in the course, for fill-in distractors. */
-let tileVocabulary: string[] | null = null;
-function allTiles(): string[] {
-  if (!tileVocabulary) {
-    tileVocabulary = uniq(
-      expressions
+const tileVocabulary: Partial<Record<CourseId, string[]>> = {};
+function allTiles(course: CourseId): string[] {
+  if (!tileVocabulary[course]) {
+    tileVocabulary[course] = uniq(
+      expressionsFor(course)
         .filter((e) => e.kind !== 'word' || !e.romanization.includes('/'))
         .flatMap((e) => tokenize(e.romanization))
         .filter((t) => t.length > 1 && !/^[A-Z]/.test(t)),
     );
   }
-  return tileVocabulary;
+  return tileVocabulary[course]!;
 }
 
 export function fillExercise(target: Expression, rand: () => number): FillExercise | null {
@@ -145,7 +147,7 @@ export function fillExercise(target: Expression, rand: () => number): FillExerci
   const { t: answer, i } = candidates[Math.floor(rand() * candidates.length)];
   const template = tiles.map((t, j) => (j === i ? '___' : t)).join(' ');
   const distractors = sample(
-    allTiles().filter((t) => !similarTile(t, answer) && !tiles.includes(t)),
+    allTiles(courseOfId(target.id)).filter((t) => !similarTile(t, answer) && !tiles.includes(t)),
     3,
     rand,
   );
@@ -183,7 +185,7 @@ export function dialogueExercises(conversationId: string, rand: () => number): D
   const conv = conversationById[conversationId];
   if (!conv) return [];
   const linePool = uniq(
-    expressions
+    expressionsFor(courseOfId(conversationId))
       .filter(
         (e) =>
           e.kind !== 'word' &&
@@ -291,12 +293,13 @@ export function generateLessonExercises(lesson: Lesson, opts: GenerateOptions = 
   // Guarantee coverage: one meaning question per new item, then fill up.
   const mustHave = newItems.map((e) => generated.find((x) => x.type === 'choice' && x.practises?.[0] === e.id)!).filter(Boolean);
   let pool = [...authored, ...(match ? [match] : []), ...(mistake ? [mistake] : []), ...dialogue.slice(0, 3), ...mustHave];
+  const required = pool.length;
   const rest = shuffle(
     generated.filter((x) => !pool.includes(x)),
     rand,
   );
   pool = [...pool, ...rest];
-  const limit = Math.max(max, authored.length + mustHave.length);
+  const limit = Math.max(max, required);
   const chosen = pool.slice(0, limit);
   // Keep authored questions together at the start for information lessons;
   // otherwise interleave.

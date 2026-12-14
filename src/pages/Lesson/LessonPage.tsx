@@ -9,6 +9,9 @@ import { lessonById, levelById } from '../../data/curriculum';
 import { grammarById } from '../../data/grammar';
 import { expressionById } from '../../data/vocabulary';
 import { useProgress } from '../../progress/ProgressContext';
+import { useFollowCourse } from '../../progress/useCourse';
+import { SpeechNotice } from '../../components/audio/SpeechNotice';
+import { courseOfId } from '../../data/courses';
 import { generateLessonExercises } from '../../services/exercises';
 import { LESSON_PASS_MARK, isLessonUnlocked } from '../../services/progress';
 import { NotFoundPage } from '../NotFoundPage';
@@ -32,6 +35,7 @@ export function LessonPage() {
   const { state } = useProgress();
   const { audioIds } = useAudio();
   const lesson = lessonById[lessonId];
+  useFollowCourse(lessonId, !!lesson);
   if (!lesson) return <NotFoundPage />;
   const level = levelById[lesson.levelId];
   const unlocked = isLessonUnlocked(state, lesson.id);
@@ -96,11 +100,9 @@ export function LessonPage() {
           {hasAudio ? (
             <p className="text-stone-600">This lesson’s practice includes listening questions using recorded speech.</p>
           ) : (
-            <Notice tone="caution">
-              Audio is not yet available for this lesson. No verified native-speaker recordings have been added yet, and the course does not use
-              computer-generated voices. Use the pronunciation hints, and if you can, ask a Garhwali speaker to read the words aloud for you.
-            </Notice>
+            <p className="text-stone-600">No native-speaker recordings have been added for this lesson yet.</p>
           )}
+          <SpeechNotice course={courseOfId(lesson.id)} />
         </Step>
       )}
 
@@ -139,6 +141,7 @@ export function LessonPracticePage() {
   const { state, completeLesson } = useProgress();
   const { audioIds } = useAudio();
   const lesson = lessonById[lessonId];
+  useFollowCourse(lessonId, !!lesson);
   const [attempt, setAttempt] = useState(() => state.lessons[lessonId]?.attempts ?? 0);
   const [result, setResult] = useState<(RunResult & { passed: boolean; xpGained: number; newBadges: string[] }) | null>(null);
 

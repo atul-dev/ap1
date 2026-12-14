@@ -3,11 +3,64 @@ import { ButtonLink, Card, Notice, PageHeader } from '../../components/common/ui
 import { DataTable } from '../../components/lessons/Blocks';
 import { SourceList } from '../../components/lessons/ExpressionCard';
 import { grammarById } from '../../data/grammar';
-import { sources } from '../../data/sources';
-import { expressions } from '../../data/vocabulary';
+import { sources as allSources } from '../../data/sources';
+import { expressionsFor } from '../../data/vocabulary';
 import type { Block } from '../../types/content';
+import { useCourse } from '../../progress/useCourse';
+import { courses } from '../../data/courses';
+import { lessonsFor } from '../../data/curriculum';
 
 export function AboutPage() {
+  const course = useCourse();
+  return course.id === 'nepali' ? <NepaliAbout /> : <GarhwaliAbout />;
+}
+
+function NepaliAbout() {
+  const sounds = grammarById['ne-gr-sounds'].blocks.find((b): b is Extract<Block, { type: 'table' }> => b.type === 'table');
+  return (
+    <div className="mx-auto max-w-3xl space-y-8">
+      <PageHeader eyebrow="About" title="About Nepali">
+        Nepali (नेपाली) is the official language of Nepal and a shared language across the central and eastern Himalaya.
+      </PageHeader>
+      <section className="space-y-3 text-stone-700">
+        <p>
+          Nepali is an Indo-Aryan language of the Eastern Pahari group — a relative of Garhwali and Kumaoni to the west, and of Hindi to the south.
+          About 19 million people speak it as a first language and another 13.5 million as a second language. It is the sole official language of
+          Nepal, one of the scheduled languages of India, and an official language of Sikkim and the Darjeeling hills.
+        </p>
+        <p>
+          Unlike Garhwali, Nepali has a standard written form, regulated by the Nepal Academy, and it is the language of schools and media across
+          Nepal. Its grammar is notable for verbs that change with the respect you show the person you are talking to or about.
+        </p>
+        <p>
+          Dialects in the far west and in Karnali can be very different from the standard. See{' '}
+          <Link to="/dialects" className="font-semibold text-pine-700 underline">Regional variation</Link>.
+        </p>
+      </section>
+      <section id="romanisation" className="scroll-mt-24 space-y-3">
+        <h2 className="text-2xl font-semibold">Reading the course romanisation</h2>
+        <p className="text-stone-700">
+          Every word is shown in Devanagari and in one consistent Roman spelling. Switch to a simpler style without accents in{' '}
+          <Link to="/settings" className="font-semibold text-pine-700 underline">Settings</Link>.
+        </p>
+        {sounds && <DataTable table={sounds.table} />}
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-2xl font-semibold">How reliable is this course?</h2>
+        <Notice tone="caution">
+          No native speaker has yet reviewed the Nepali course, so every item is labelled <strong>Not yet verified</strong>. Each word was checked
+          against Wiktionary, sentences come from the Wikivoyage phrasebook and from Wikipedia’s grammar of Nepali, and every item links to its sources.
+        </Notice>
+      </section>
+      <div className="flex flex-wrap gap-3">
+        <ButtonLink to={`/lesson/${lessonsFor('nepali')[0].id}`}>Start with Level 0</ButtonLink>
+        <ButtonLink to="/sources" variant="secondary">Sources & verification</ButtonLink>
+      </div>
+    </div>
+  );
+}
+
+function GarhwaliAbout() {
   const sounds = grammarById['gr-sounds'].blocks.find((b): b is Extract<Block, { type: 'table' }> => b.type === 'table');
   return (
     <div className="mx-auto max-w-3xl space-y-8">
@@ -73,16 +126,19 @@ export function AboutPage() {
 }
 
 export function SourcesPage() {
+  const course = useCourse();
+  const expressions = expressionsFor(course.id);
+  const sources = allSources.filter((s) => (s.course ?? 'garhwali') === course.id);
   const counts = {
     total: expressions.length,
     high: expressions.filter((e) => e.confidence === 'high').length,
     medium: expressions.filter((e) => e.confidence === 'medium').length,
     low: expressions.filter((e) => e.confidence === 'low').length,
     verified: expressions.filter((e) => e.verified).length,
-    deva: expressions.filter((e) => e.garhwali).length,
+    deva: expressions.filter((e) => e.native).length,
   };
   const used = (id: string) => expressions.filter((e) => e.sources.includes(id)).length;
-  const groups: [string, typeof sources][] = [
+  const groups: [string, typeof sources][] = course.id === 'nepali' ? [['Sources', sources]] : [
     ['Reference works and databases', sources.filter((s) => ['encyclopedia', 'wordlist', 'database', 'academic', 'census'].includes(s.kind))],
     ['Lessons by Garhwali writers', sources.filter((s) => s.kind === 'lesson-series' || s.id === 'emag-kukreti')],
     [
@@ -94,7 +150,7 @@ export function SourcesPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
       <PageHeader eyebrow="Transparency" title="Sources and verification">
-        Where every Garhwali word in this course comes from, and how far it can be trusted.
+        Where every {course.name} word in this course comes from, and how far it can be trusted.
       </PageHeader>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -113,12 +169,22 @@ export function SourcesPage() {
         ))}
       </div>
 
+      {course.id === 'nepali' ? (
+        <Notice tone="caution">
+          <strong>Limitations of this edition.</strong> The Nepali course was built from openly available references: Wikipedia’s articles on the
+          language and its grammar (which summarise published grammars), the Wikivoyage phrasebook, and Wiktionary, against which every word was
+          checked (see <code>research/NEPALI_WORD_CHECK.md</code>). Printed textbooks were not consulted and no native speaker has reviewed it yet.
+          Where the phrasebook printed only Roman letters, the course wrote the standard Devanagari spelling and marks those items “medium”
+          confidence. Nothing was machine-translated. Dialogues are assembled from attested lines and labelled as such.
+        </Notice>
+      ) : (
       <Notice tone="caution">
         <strong>Limitations of this edition.</strong> Research could read search-engine extracts of most online sources but not always full pages,
         and printed grammars and dictionaries were not available. No native speaker has reviewed the content. Nothing has been machine-translated,
         and no Garhwali sentence was composed by the course: sentences appear exactly as found in sources, with spelling regularised only for long
         vowels. Dialogues are assembled from those sentences and labelled as such.
       </Notice>
+      )}
 
       {groups.map(([title, list]) => (
         <section key={title}>
@@ -138,6 +204,7 @@ export function SourcesPage() {
         </section>
       ))}
 
+      {course.id === 'garhwali' && (
       <section>
         <h2 className="text-2xl font-semibold">Not used</h2>
         <p className="mt-2 text-sm text-stone-600">
@@ -146,18 +213,21 @@ export function SourcesPage() {
           including conflicts between sources, are in <code>research/RESEARCH_NOTES.md</code> in the project.
         </p>
       </section>
+      )}
     </div>
   );
 }
 
 export function MorePage() {
+  const course = useCourse();
+  const name = courses[course.id].name;
   const links = [
-    { to: '/grammar', t: 'Grammar', d: 'How Garhwali sentences work', i: '🧩' },
+    { to: '/grammar', t: 'Grammar', d: `How ${name} sentences work`, i: '🧩' },
     { to: '/conversations', t: 'Conversations', d: 'Dialogues to study and role-play', i: '💬' },
-    { to: '/listening', t: 'Listening', d: 'Recordings and pronunciation', i: '🎧' },
-    { to: '/dialects', t: 'Regional variation', d: 'Srinagaria, Tehriyali, Rathwali…', i: '🏔️' },
+    { to: '/listening', t: 'Listening', d: 'Computer voice, recordings and pronunciation', i: '🎧' },
+    { to: '/dialects', t: course.variationTitle, d: course.id === 'nepali' ? 'Dialects and the ladder of respect' : 'Srinagaria, Tehriyali, Rathwali…', i: '🏔️' },
     { to: '/progress', t: 'Progress', d: 'XP, streaks and badges', i: '📈' },
-    { to: '/about', t: 'About Garhwali', d: 'The language and this course', i: 'ℹ️' },
+    { to: '/about', t: `About ${name}`, d: 'The language and this course', i: 'ℹ️' },
     { to: '/sources', t: 'Sources & verification', d: 'Where every word comes from', i: '📚' },
     { to: '/settings', t: 'Settings', d: 'Display, data, contributing', i: '⚙️' },
   ];

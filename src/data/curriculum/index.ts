@@ -1,14 +1,16 @@
 import type { Lesson, Level } from '../../types/content';
 import { lessons0to3 } from './lessons-0-3';
 import { lessons4to9 } from './lessons-4-9';
+import { nepaliLessons, nepaliLevels } from '../nepali/curriculum';
+import { courseOfId, type CourseId } from '../courses';
 
-export const lessons: Lesson[] = [...lessons0to3, ...lessons4to9];
+export const lessons: Lesson[] = [...lessons0to3, ...lessons4to9, ...nepaliLessons];
 
 export const lessonById: Record<string, Lesson> = Object.fromEntries(lessons.map((l) => [l.id, l]));
 
 const byLevel = (levelId: string) => lessons.filter((l) => l.levelId === levelId).map((l) => l.id);
 
-export const levels: Level[] = [
+const garhwaliLevels: Level[] = [
   {
     id: 'level-0',
     number: 0,
@@ -108,6 +110,17 @@ export const levels: Level[] = [
     assessmentPassMark: 0.8,
   },
 ];
+
+export const levels: Level[] = [...garhwaliLevels, ...nepaliLevels];
+
+/** Levels of one course, in order. */
+export function levelsFor(course: CourseId): Level[] {
+  return levels.filter((l) => courseOfId(l.id) === course);
+}
+
+export function lessonsFor(course: CourseId): Lesson[] {
+  return lessons.filter((l) => courseOfId(l.id) === course);
+}
 
 export const levelById: Record<string, Level> = Object.fromEntries(levels.map((l) => [l.id, l]));
 

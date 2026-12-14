@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
-import { lessonById, levelById, levels } from '../../data/curriculum';
+import { lessonById, levelById, levelsFor } from '../../data/curriculum';
+import { courseOfId } from '../../data/courses';
+import { useCourse } from '../../progress/useCourse';
 import { ButtonLink, Card, ProgressBar, ProgressRing } from '../../components/common/ui';
 import { useProgress } from '../../progress/ProgressContext';
 import { effectiveStreak, levelCompletion, localDate, nextStep } from '../../services/progress';
@@ -9,13 +11,16 @@ import { useNow } from '../../utils/useNow';
 export function DashboardPage() {
   const { state } = useProgress();
   const now = useNow();
-  const step = nextStep(state);
-  const due = dueCards(state.cards, now).length;
+  const course = useCourse();
+  const levels = levelsFor(course.id);
+  const step = nextStep(state, course.id);
+  const mine = (id: string) => courseOfId(id) === course.id;
+  const due = dueCards(state.cards, now).filter((c) => mine(c.id)).length;
   const todayXp = state.activity[localDate(now)] ?? 0;
   const goal = state.settings.dailyGoalXp;
   const streak = effectiveStreak(state, now);
-  const learned = Object.keys(state.cards).length;
-  const completedLessons = Object.values(state.lessons).filter((l) => l.completed).length;
+  const learned = Object.keys(state.cards).filter(mine).length;
+  const completedLessons = Object.entries(state.lessons).filter(([id, l]) => mine(id) && l.completed).length;
 
   const nextLesson = step.kind === 'lesson' ? lessonById[step.lessonId] : null;
   const nextLevel = step.kind === 'assessment' ? levelById[step.levelId] : nextLesson ? levelById[nextLesson.levelId] : null;
@@ -23,7 +28,7 @@ export function DashboardPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-widest text-marigold-600">Your learning</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-marigold-600">Your {course.name}</p>
         <h1 className="text-3xl font-semibold sm:text-4xl">{completedLessons ? 'Welcome back' : 'Welcome'}</h1>
       </header>
 
@@ -32,7 +37,7 @@ export function DashboardPage() {
           {step.kind === 'done' ? (
             <div>
               <h2 className="text-2xl font-semibold">You have completed every available lesson 🎉</h2>
-              <p className="mt-2 text-stone-600">Keep your words fresh in Review, explore the dialects page, and practise with Garhwali speakers.</p>
+              <p className="mt-2 text-stone-600">Keep your words fresh in Review, explore the dialects page, and practise with {course.name} speakers.</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <ButtonLink to="/practice">Practise</ButtonLink>
                 <ButtonLink to="/courses" variant="secondary">
@@ -122,7 +127,7 @@ export function DashboardPage() {
         {[
           { to: '/grammar', t: 'Grammar notes', d: 'How sentences work' },
           { to: '/conversations', t: 'Conversations', d: 'Dialogues to study' },
-          { to: '/dialects', t: 'Regional variation', d: 'One language, many valleys' },
+          { to: '/dialects', t: course.variationTitle, d: 'One language, many valleys' },
         ].map((x) => (
           <Link key={x.to} to={x.to} className="rounded-xl bg-white p-4 ring-1 ring-stone-200 hover:ring-pine-300">
             <p className="font-semibold">{x.t}</p>

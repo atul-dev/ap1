@@ -2,13 +2,17 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Button, PageHeader } from '../../components/common/ui';
 import { AssembledNotice, DialogueView } from '../../components/lessons/Blocks';
-import { GarhwaliText } from '../../components/lessons/ExpressionCard';
-import { conversationById, conversations } from '../../data/conversations';
+import { NativeText } from '../../components/lessons/ExpressionCard';
+import { conversationById, conversationsFor } from '../../data/conversations';
+import { courses, courseOfId } from '../../data/courses';
+import { useCourse, useFollowCourse } from '../../progress/useCourse';
 import { lessons } from '../../data/curriculum';
 import { expressionById } from '../../data/vocabulary';
 import { NotFoundPage } from '../NotFoundPage';
 
 export function ConversationsPage() {
+  const course = useCourse();
+  const conversations = conversationsFor(course.id);
   return (
     <div>
       <PageHeader eyebrow="Conversations" title="Dialogues to study">
@@ -39,6 +43,7 @@ export function ConversationsPage() {
 export function ConversationPage() {
   const { conversationId = '' } = useParams();
   const conv = conversationById[conversationId];
+  useFollowCourse(conversationId, !!conv);
   const [role, setRole] = useState<'A' | 'B' | null>(null);
   const [revealed, setRevealed] = useState<number[]>([]);
   if (!conv) return <NotFoundPage />;
@@ -68,7 +73,7 @@ export function ConversationPage() {
       ) : (
         <div className="space-y-3">
           <p className="text-sm text-stone-600">
-            Say your line aloud in Garhwali from the English prompt, then tap to check.
+            Say your line aloud in {courses[courseOfId(conv.id)].name} from the English prompt, then tap to check.
           </p>
           <ol className="space-y-3">
             {conv.turns.map((t, i) => {
@@ -81,7 +86,7 @@ export function ConversationPage() {
                     <p className="mb-1 text-xs font-semibold text-stone-500">{mine ? `You (${conv.speakers[t.speaker]})` : conv.speakers[t.speaker]}</p>
                     {show ? (
                       <>
-                        <GarhwaliText expr={e} />
+                        <NativeText expr={e} />
                         <p className="text-sm text-stone-600">{e.english}</p>
                       </>
                     ) : (

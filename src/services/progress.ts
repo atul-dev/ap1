@@ -1,4 +1,5 @@
-import { lessonById, levels } from '../data/curriculum';
+import { lessonById, levelById, levels, levelsFor } from '../data/curriculum';
+import { courseOfId, courses, isCourseId, type CourseId } from '../data/courses';
 import type { RomanMode } from '../utils/romanization';
 import { expressionById } from '../data/vocabulary';
 import { MAX_BOX, newCard, review, type Card } from './srs';
@@ -25,6 +26,8 @@ export interface LevelProgress {
 }
 
 export interface Settings {
+  /** The language the learner is studying right now. */
+  course: CourseId;
   romanization: RomanMode;
   showDevanagari: boolean;
   /** Teaching language. Only English content exists today; 'hi' is reserved. */
@@ -33,6 +36,10 @@ export interface Settings {
   unlockAll: boolean;
   dailyGoalXp: number;
   reduceMotion: boolean;
+  /** Show the computer-voice (text-to-speech) buttons. */
+  speech: boolean;
+  /** Computer-voice speed, 0.5–1.2 (1 = normal). */
+  speechRate: number;
 }
 
 export interface ProgressState {
@@ -50,12 +57,15 @@ export interface ProgressState {
 }
 
 export const defaultSettings: Settings = {
+  course: 'garhwali',
   romanization: 'diacritics',
   showDevanagari: true,
   explanationLanguage: 'en',
   unlockAll: false,
   dailyGoalXp: 30,
   reduceMotion: false,
+  speech: true,
+  speechRate: 0.85,
 };
 
 export function initialState(): ProgressState {
@@ -156,12 +166,15 @@ export function hydrate(raw: unknown): ProgressState {
     badges: Array.isArray(raw.badges) ? [...new Set(raw.badges.filter((b): b is string => typeof b === 'string' && badgeIds.has(b)))] : [],
     reviewsDone: int(raw.reviewsDone, 0, 1e9, 0),
     settings: {
+      course: isCourseId(se.course) ? se.course : d.course,
       romanization: se.romanization === 'simple' || se.romanization === 'diacritics' ? se.romanization : d.romanization,
       showDevanagari: bool(se.showDevanagari, d.showDevanagari),
       explanationLanguage: se.explanationLanguage === 'hi' || se.explanationLanguage === 'en' ? se.explanationLanguage : d.explanationLanguage,
       unlockAll: bool(se.unlockAll, d.unlockAll),
       dailyGoalXp: int(se.dailyGoalXp, 5, 500, d.dailyGoalXp),
       reduceMotion: bool(se.reduceMotion, d.reduceMotion),
+      speech: bool(se.speech, d.speech),
+      speechRate: Math.round(num(se.speechRate, 0.5, 1.2, d.speechRate) * 100) / 100,
     },
   };
 }
@@ -220,9 +233,12 @@ export function effectiveStreak(state: ProgressState, now: number): number {
 
 export function isLevelUnlocked(state: ProgressState, levelId: string): boolean {
   if (state.settings.unlockAll) return true;
-  const idx = levels.findIndex((l) => l.id === levelId);
+  const level = levelById[levelId];
+  if (!level) return false;
+  const list = levelsFor(courseOfId(levelId));
+  const idx = list.indexOf(level);
   if (idx <= 0) return true;
-  return !!state.levels[levels[idx - 1].id]?.passed;
+  return !!state.levels[list[idx - 1].id]?.passed;
 }
 
 export function isLessonCompleted(state: ProgressState, lessonId: string): boolean {
@@ -249,8 +265,9 @@ export function isAssessmentAvailable(state: ProgressState, levelId: string): bo
 /** The next thing the learner should do. */
 export function nextStep(
   state: ProgressState,
+  course: CourseId = state.settings.course,
 ): { kind: 'lesson'; lessonId: string } | { kind: 'assessment'; levelId: string } | { kind: 'done' } {
-  for (const level of levels) {
+  for (const level of levelsFor(course)) {
     for (const id of level.lessonIds) {
       if (!isLessonCompleted(state, id)) {
         if (isLessonUnlocked(state, id)) return { kind: 'lesson', lessonId: id };
@@ -381,6 +398,8 @@ export interface BadgeDef {
   title: string;
   description: string;
   icon: string;
+  /** Set on level badges; general badges count across both courses. */
+  course?: CourseId;
 }
 
 export const badgeDefs: BadgeDef[] = [
@@ -391,13 +410,24 @@ export const badgeDefs: BadgeDef[] = [
   { id: 'xp-250', title: 'Climber', description: 'Earn 250 XP.', icon: '🥾' },
   { id: 'xp-1000', title: 'Summit seeker', description: 'Earn 1,000 XP.', icon: '⛰️' },
   { id: 'reviewer', title: 'Keeper of words', description: 'Answer 50 review questions.', icon: '📚' },
-  ...levels.map((l) => ({
-    id: `level-${l.number}`,
-    title: `Level ${l.number} complete`,
-    description: `Pass the ${l.title} level test.`,
-    icon: l.number === levels.length - 1 ? '🏆' : '🏅',
-  })),
+  ...levels.map((l) => {
+    const course = courses[courseOfId(l.id)];
+    const last = levelsFor(course.id).length - 1;
+    return {
+      id: levelBadgeId(l.id),
+      title: course.id === 'garhwali' ? `Level ${l.number} complete` : `${course.name} level ${l.number} complete`,
+      description: `Pass the ${course.name} ${l.title} level test.`,
+      icon: l.number === last ? '🏆' : '🏅',
+      course: course.id,
+    };
+  }),
 ];
+
+/** Garhwali level badges keep their original ids so earlier saves stay valid. */
+export function levelBadgeId(levelId: string): string {
+  const level = levelById[levelId];
+  return courseOfId(levelId) === 'garhwali' ? `level-${level.number}` : `${levelId}-badge`;
+}
 
 export function awardBadges(
   state: ProgressState,
@@ -418,6 +448,6 @@ export function awardBadges(
   give('xp-250', state.xp >= 250);
   give('xp-1000', state.xp >= 1000);
   give('reviewer', state.reviewsDone >= 50);
-  for (const l of levels) give(`level-${l.number}`, !!state.levels[l.id]?.passed);
+  for (const l of levels) give(levelBadgeId(l.id), !!state.levels[l.id]?.passed);
   return { state: earned.length ? { ...state, badges: [...state.badges, ...earned] } : state, newBadges: earned };
 }

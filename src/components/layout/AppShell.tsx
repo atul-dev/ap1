@@ -4,6 +4,8 @@ import { useProgress } from '../../progress/ProgressContext';
 import { effectiveStreak } from '../../services/progress';
 import { Logo } from '../common/Mountains';
 import { cx } from '../common/helpers';
+import { CourseSwitcher } from './CourseSwitcher';
+import { useCourse } from '../../progress/useCourse';
 import { useNow } from '../../utils/useNow';
 
 const primaryNav = [
@@ -30,6 +32,7 @@ const FOCUS_ROUTES = [/^\/lesson\/[^/]+\/practice/, /^\/assessment\//, /^\/pract
 export function AppShell({ children }: { children: ReactNode }) {
   const { pathname, hash } = useLocation();
   const { state } = useProgress();
+  const course = useCourse();
   const focus = FOCUS_ROUTES.some((r) => r.test(pathname));
   const now = useNow();
   const streak = effectiveStreak(state, now);
@@ -51,12 +54,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       {!focus && (
         <header className="sticky top-0 z-30 border-b border-stone-200/70 bg-stone-50/90 backdrop-blur">
-          <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
-            <Link to="/" className="flex items-center gap-2" aria-label="Garhwali course home">
+          <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-3 sm:gap-3 sm:px-4">
+            <Link to="/" className="flex shrink-0 items-center gap-2" aria-label="Pahari languages course home">
               <Logo className="h-9 w-9" />
-              <span className="font-display text-xl font-semibold text-pine-800">Garhwali</span>
             </Link>
-            <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label="Main">
+            <CourseSwitcher />
+            <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main">
               {desktopNav.map((n) => (
                 <NavLink
                   key={n.to}
@@ -69,8 +72,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </NavLink>
               ))}
             </nav>
-            <div className="ml-auto flex items-center gap-2 text-sm font-semibold">
-              <Link to="/progress" className="flex items-center gap-1 rounded-lg px-2 py-1 text-marigold-600 hover:bg-marigold-50" title="Daily streak">
+            <div className="ml-auto flex items-center gap-1 text-sm font-semibold">
+              <Link to="/progress" className="hidden items-center gap-1 rounded-lg px-2 py-1 text-marigold-600 hover:bg-marigold-50 sm:flex" title="Daily streak">
                 <span aria-hidden>🔥</span>
                 <span data-testid="streak">{streak}</span>
                 <span className="sr-only">day streak</span>
@@ -96,10 +99,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         <>
           <footer className="hidden border-t border-stone-200 bg-white/50 lg:block">
             <div className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-4 py-6 text-sm text-stone-500">
-              <span>Garhwali course · free and open</span>
-              <Link to="/about" className="hover:text-pine-700">About Garhwali</Link>
+              <span>Garhwali and Nepali courses · free and open</span>
+              <Link to="/about" className="hover:text-pine-700">About {course.name}</Link>
               <Link to="/sources" className="hover:text-pine-700">Sources & verification</Link>
-              <Link to="/dialects" className="hover:text-pine-700">Regional variation</Link>
+              <Link to="/dialects" className="hover:text-pine-700">{course.variationTitle}</Link>
               <Link to="/settings" className="hover:text-pine-700">Settings</Link>
             </div>
           </footer>

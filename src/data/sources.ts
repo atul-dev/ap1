@@ -297,6 +297,52 @@ export const sources: Source[] = [
     access: 'search-extract',
     notes: 'Reproduces older grammatical descriptions; pronoun forms differ from Wikipedia.',
   },
+
+  /* ---------------- Nepali course ---------------- */
+  {
+    id: 'wp-ne',
+    course: 'nepali',
+    title: 'Nepali language',
+    publisher: 'Wikipedia',
+    url: 'https://en.wikipedia.org/wiki/Nepali_language',
+    kind: 'encyclopedia',
+    reliability: 'medium',
+    access: 'direct',
+    notes: 'Speaker numbers, classification (Eastern Pahari), official status, dialect list, phonology, schwa-deletion rules, UDHR sample text with transliteration and gloss.',
+  },
+  {
+    id: 'wp-ne-grammar',
+    course: 'nepali',
+    title: 'Nepali grammar',
+    publisher: 'Wikipedia',
+    url: 'https://en.wikipedia.org/wiki/Nepali_grammar',
+    kind: 'encyclopedia',
+    reliability: 'high',
+    access: 'direct',
+    notes: 'Pronoun grades, the three present conjugations of हुनु (ho / chha / huncha), the full finite paradigm of गर्नु, postpositions and example sentences. Based on Riccardi (2003, in Cardona & Jain, The Indo-Aryan Languages) and Hutt & Subedi, Teach Yourself Nepali.',
+  },
+  {
+    id: 'voy-ne',
+    course: 'nepali',
+    title: 'Nepali phrasebook',
+    publisher: 'Wikivoyage',
+    url: 'https://en.wikivoyage.org/wiki/Nepali_phrasebook',
+    kind: 'phrasebook',
+    reliability: 'medium',
+    access: 'direct',
+    notes: 'Basic phrases (with Devanagari), numbers, time, days, colours, directions, shopping and eating (mostly in Roman letters only). Some entries contain errors (e.g. "yes: हो hai"); every item used was cross-checked against Wiktionary.',
+  },
+  {
+    id: 'wikt-ne',
+    course: 'nepali',
+    title: 'Wiktionary — Nepali entries',
+    publisher: 'Wiktionary',
+    url: 'https://en.wiktionary.org/wiki/Category:Nepali_language',
+    kind: 'dictionary',
+    reliability: 'medium',
+    access: 'direct',
+    notes: 'Every single word in the Nepali course was looked up here: the Devanagari spelling had to have a Nepali entry with a matching meaning.',
+  },
 ];
 
 export const sourceById: Record<string, Source> = Object.fromEntries(

@@ -4,8 +4,15 @@ import { SourceList } from '../../components/lessons/ExpressionCard';
 import { useRoman } from '../../components/lessons/useRoman';
 import { alternativeSets, comparisons, districtNotes, varieties } from '../../data/dialects';
 import { expressionById } from '../../data/vocabulary';
+import { useCourse } from '../../progress/useCourse';
+import { NepaliVariation } from './NepaliVariation';
 
 export function DialectsPage() {
+  const course = useCourse();
+  return course.id === 'nepali' ? <NepaliVariation /> : <GarhwaliDialects />;
+}
+
+function GarhwaliDialects() {
   const roman = useRoman();
   return (
     <div className="space-y-10">

@@ -1,10 +1,12 @@
 import type { GrammarTopic } from '../../types/content';
+import { courseOfId, type CourseId } from '../courses';
+import { nepaliGrammar } from '../nepali/grammar';
 
 /**
  * Grammar is presented as *patterns observed in sources*, each with the
  * attested examples it is based on. See research/RESEARCH_NOTES.md §2.
  */
-export const grammarTopics: GrammarTopic[] = [
+const garhwaliGrammar: GrammarTopic[] = [
   {
     id: 'gr-sounds',
     title: 'Sounds and the course romanisation',
@@ -309,6 +311,12 @@ export const grammarTopics: GrammarTopic[] = [
     openQuestions: ['Plural endings for nouns.', 'Adjective agreement rules.'],
   },
 ];
+
+export const grammarTopics: GrammarTopic[] = [...garhwaliGrammar, ...nepaliGrammar];
+
+export function grammarFor(course: CourseId): GrammarTopic[] {
+  return grammarTopics.filter((g) => courseOfId(g.id) === course);
+}
 
 export const grammarById: Record<string, GrammarTopic> = Object.fromEntries(
   grammarTopics.map((g) => [g.id, g]),

@@ -5,7 +5,8 @@ import { useRoman } from '../../components/lessons/useRoman';
 import { PageHeader } from '../../components/common/ui';
 import { cx } from '../../components/common/helpers';
 import { lessons } from '../../data/curriculum';
-import { categoryLabels, expressionById, expressions } from '../../data/vocabulary';
+import { categoryLabels, expressionById, expressionsFor } from '../../data/vocabulary';
+import { useCourse, useFollowCourse } from '../../progress/useCourse';
 import { useProgress } from '../../progress/ProgressContext';
 import { strength } from '../../services/srs';
 import type { Category, Confidence } from '../../types/content';
@@ -20,8 +21,10 @@ export function VocabularyPage() {
   const [cat, setCat] = useState<Category | 'all'>('all');
   const [conf, setConf] = useState<Confidence | 'all'>('all');
   const [onlyLearned, setOnlyLearned] = useState(false);
+  const course = useCourse();
+  const expressions = useMemo(() => expressionsFor(course.id), [course.id]);
 
-  const categories = useMemo(() => [...new Set(expressions.map((e) => e.category))], []);
+  const categories = useMemo(() => [...new Set(expressions.map((e) => e.category))], [expressions]);
   const filtered = useMemo(() => {
     const nq = norm(q.trim());
     return expressions.filter(
@@ -29,14 +32,14 @@ export function VocabularyPage() {
         (cat === 'all' || e.category === cat) &&
         (conf === 'all' || e.confidence === conf) &&
         (!onlyLearned || state.cards[e.id]) &&
-        (!nq || norm(e.english).includes(nq) || norm(e.romanization).includes(nq) || (e.garhwali ?? '').includes(q.trim())),
+        (!nq || norm(e.english).includes(nq) || norm(e.romanization).includes(nq) || (e.native ?? '').includes(q.trim())),
     );
-  }, [q, cat, conf, onlyLearned, state.cards]);
+  }, [q, cat, conf, onlyLearned, state.cards, expressions]);
 
   return (
     <div>
       <PageHeader eyebrow="Vocabulary" title="Words and phrases">
-        Every Garhwali item in the course, with its sources. Search in English, Roman letters (with or without accents) or Devanagari.
+        Every {course.name} item in the course, with its sources. Search in English, Roman letters (with or without accents) or Devanagari.
       </PageHeader>
 
       <div className="sticky top-16 z-20 -mx-4 mb-5 space-y-3 bg-stone-50/95 px-4 py-3 backdrop-blur">
@@ -44,7 +47,7 @@ export function VocabularyPage() {
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search: water, pani, पाणी…"
+          placeholder={course.id === 'nepali' ? 'Search: water, pani, पानी…' : 'Search: water, pani, पाणी…'}
           className="w-full rounded-xl bg-white px-4 py-3 ring-1 ring-stone-200 focus:outline-none focus:ring-2 focus:ring-pine-400"
           aria-label="Search vocabulary"
         />
@@ -107,6 +110,7 @@ export function WordPage() {
   const { id = '' } = useParams();
   const roman = useRoman();
   const e = expressionById[id];
+  useFollowCourse(id, !!e);
   if (!e) return <NotFoundPage />;
   const taughtIn = lessons.filter((l) => l.newItems.includes(id));
   const practisedIn = lessons.filter((l) => l.reviewItems?.includes(id));
@@ -124,7 +128,7 @@ export function WordPage() {
         </div>
         <div>
           <dt className="font-semibold">Devanagari</dt>
-          <dd className="deva text-stone-600">{e.garhwali ?? 'Not attested in the sources consulted'}</dd>
+          <dd className="deva text-stone-600">{e.native ?? 'Not attested in the sources consulted'}</dd>
         </div>
         <div>
           <dt className="font-semibold">Taught in</dt>

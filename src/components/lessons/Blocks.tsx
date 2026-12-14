@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import { conversationById } from '../../data/conversations';
 import { expressionById } from '../../data/vocabulary';
 import type { Block, GrammarTopic, Table } from '../../types/content';
-import { AudioButton } from '../audio/AudioButton';
+import { Pronounce } from '../audio/AudioButton';
 import { ConfidenceBadge, Notice } from '../common/ui';
-import { ExpressionCard, GarhwaliText, SourceList } from './ExpressionCard';
+import { ExpressionCard, NativeText, SourceList } from './ExpressionCard';
 import { useRoman } from './useRoman';
 
 export function DataTable({ table }: { table: Table }) {
@@ -172,9 +172,9 @@ export function DialogueView({ conversationId, upTo }: { conversationId: string;
                   {t.note && <span className="font-normal italic"> — {t.note}</span>}
                 </div>
                 <div className="flex items-start gap-2">
-                  <AudioButton expressionId={e.id} size="sm" />
+                  <Pronounce expressionId={e.id} text={e.native} size="sm" />
                   <div>
-                    <GarhwaliText expr={e} />
+                    <NativeText expr={e} />
                     <div className="text-sm text-stone-600">{e.english}</div>
                   </div>
                 </div>

@@ -2,7 +2,9 @@ import { expect, test } from '@playwright/test';
 import { completeLesson, trackErrors } from './helpers';
 
 const routes = ['/', '/learn', '/courses', '/courses/level-1', '/lesson/l1-greetings', '/vocabulary', '/grammar', '/grammar/gr-copula',
-  '/practice', '/listening', '/conversations', '/conversations/cv-meeting', '/dialects', '/progress', '/settings', '/more', '/about', '/sources'];
+  '/practice', '/listening', '/conversations', '/conversations/cv-meeting', '/dialects', '/progress', '/settings', '/more', '/about', '/sources',
+  // Nepali course pages (opening them switches the course).
+  '/lesson/ne-l1-greetings', '/word/ne-g-namaste', '/grammar/ne-gr-to-be', '/conversations/ne-cv-meeting', '/dialects', '/listening', '/courses/ne-level-2'];
 
 test('pages fit a phone screen without horizontal scrolling', async ({ page }) => {
   const errors = trackErrors(page);

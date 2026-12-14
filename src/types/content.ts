@@ -5,7 +5,7 @@
  *  - Every Garhwali form must cite at least one source id from `src/data/sources.ts`.
  *  - `verified` means "checked by a native speaker". It is never set to true by tooling;
  *    a reviewer sets it in the data file and records themselves in `review`.
- *  - `garhwali` (Devanagari) is only filled when a source printed it. We do not
+ *  - `native` (Devanagari) is only filled when a source printed it. We do not
  *    transliterate Roman-only sources into Devanagari, because that would be a guess.
  */
 
@@ -36,6 +36,8 @@ export interface Source {
   /** How the material was accessed during research. */
   access: 'search-extract' | 'direct' | 'bibliographic-only';
   notes?: string;
+  /** Course the source was used for; absent means Garhwali. */
+  course?: 'garhwali' | 'nepali';
 }
 
 /** How confident we are that the form is correct Garhwali for the gloss given. */
@@ -91,7 +93,7 @@ export interface Expression {
   kind: ExpressionKind;
   english: string;
   /** Devanagari exactly as attested in a source, or null if no source printed it. */
-  garhwali: string | null;
+  native: string | null;
   /** The course's consistent learner romanisation (see /about#romanisation). */
   romanization: string;
   /** Plain-language pronunciation help for English speakers. */
@@ -202,7 +204,7 @@ export interface ChoiceExercise {
   id: string;
   prompt: string;
   /** Optional Garhwali shown large above the options. */
-  focus?: { expressionId: string; show: 'garhwali' | 'english' };
+  focus?: { expressionId: string; show: 'native' | 'english' };
   options: string[];
   answer: string;
   explanation?: string;

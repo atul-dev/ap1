@@ -6,7 +6,7 @@ export const topics = [
   expr({
     id: 'f-baba',
     english: 'father',
-    garhwali: 'बाबा',
+    native: 'बाबा',
     romanization: 'bābā',
     partOfSpeech: 'noun',
     category: 'family',
@@ -17,7 +17,7 @@ export const topics = [
   expr({
     id: 'f-bwe',
     english: 'mother',
-    garhwali: 'ब्वे',
+    native: 'ब्वे',
     romanization: 'bwe',
     pronunciation: 'bway — one syllable, b + w glide',
     partOfSpeech: 'noun',
@@ -63,7 +63,7 @@ export const topics = [
   expr({
     id: 'f-bhula',
     english: 'younger brother',
-    garhwali: 'भुला',
+    native: 'भुला',
     romanization: 'bhulā',
     partOfSpeech: 'noun',
     category: 'family',
@@ -107,7 +107,7 @@ export const topics = [
   expr({
     id: 'f-nauna',
     english: 'child',
-    garhwali: 'नौना',
+    native: 'नौना',
     romanization: 'naunā',
     partOfSpeech: 'noun',
     category: 'family',
@@ -119,7 +119,7 @@ export const topics = [
   expr({
     id: 'f-mamakot',
     english: 'mamakot — the home of one’s maternal uncle (mother’s family home)',
-    garhwali: 'ममाकोट',
+    native: 'ममाकोट',
     romanization: 'mamākoṭ',
     partOfSpeech: 'noun',
     category: 'culture',
@@ -167,7 +167,7 @@ export const topics = [
   expr({
     id: 't-ajj',
     english: 'today',
-    garhwali: 'अज्ज',
+    native: 'अज्ज',
     romanization: 'ajj',
     sourceSpellings: ['अज्ज', 'अच्च'],
     partOfSpeech: 'adverb',
@@ -180,7 +180,7 @@ export const topics = [
   expr({
     id: 't-byali',
     english: 'yesterday',
-    garhwali: 'ब्याळि',
+    native: 'ब्याळि',
     romanization: 'byāḷi',
     partOfSpeech: 'adverb',
     category: 'time',
@@ -191,7 +191,7 @@ export const topics = [
   expr({
     id: 't-bhol', group: 'tomorrow',
     english: 'tomorrow',
-    garhwali: 'भोळ',
+    native: 'भोळ',
     romanization: 'bhoḷ',
     partOfSpeech: 'adverb',
     category: 'time',
@@ -203,7 +203,7 @@ export const topics = [
   expr({
     id: 't-parbat', group: 'tomorrow',
     english: 'tomorrow (alternative form)',
-    garhwali: 'परबात',
+    native: 'परबात',
     romanization: 'parbāt',
     partOfSpeech: 'adverb',
     category: 'time',
@@ -216,7 +216,7 @@ export const topics = [
   expr({
     id: 't-binsari', group: 'near-time',
     english: 'morning (early morning)',
-    garhwali: 'बिनसरि',
+    native: 'बिनसरि',
     romanization: 'binsari',
     partOfSpeech: 'noun',
     category: 'time',
@@ -227,7 +227,7 @@ export const topics = [
   expr({
     id: 't-rumuk', group: 'near-time',
     english: 'night / dusk',
-    garhwali: 'रुमुक',
+    native: 'रुमुक',
     romanization: 'rumuk',
     partOfSpeech: 'noun',
     category: 'time',
@@ -248,11 +248,11 @@ export const topics = [
       ['d-fri', 'Friday', 'सुक्वारबार', 'sukwārbār'],
       ['d-sat', 'Saturday', 'छंचर', 'chhañchar'],
     ] as const
-  ).map(([id, english, garhwali, romanization]) =>
+  ).map(([id, english, native, romanization]) =>
     expr({
       id,
       english,
-      garhwali,
+      native,
       romanization,
       partOfSpeech: 'noun',
       category: 'days',
@@ -270,32 +270,32 @@ export const topics = [
   ),
 
   /* ---------------- Colours ---------------- */
-  expr({ id: 'col-black', english: 'black', garhwali: 'काळु', romanization: 'kāḷu', partOfSpeech: 'adjective', category: 'colours', label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
-  expr({ id: 'col-white', group: 'white', english: 'white', garhwali: 'सफ्येद', romanization: 'safyed', partOfSpeech: 'adjective', category: 'colours', alternatives: ['col-white-2'], label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
-  expr({ id: 'col-white-2', group: 'white', english: 'white (alternative form)', garhwali: 'चिट्टु', romanization: 'chiṭṭu', partOfSpeech: 'adjective', category: 'colours', alternatives: ['col-white'], label: 'alternative', confidence: 'medium', sources: ['wikitravel'] }),
-  expr({ id: 'col-red', english: 'red', garhwali: 'रातो', romanization: 'rāto', partOfSpeech: 'adjective', category: 'colours', usage: 'Not lāl as in Hindi.', label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
-  expr({ id: 'col-green', english: 'green', garhwali: 'हरियो', romanization: 'hariyo', partOfSpeech: 'adjective', category: 'colours', label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
-  expr({ id: 'col-yellow', english: 'yellow', garhwali: 'पिंगली', romanization: 'piṅglī', partOfSpeech: 'adjective', category: 'colours', label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
-  expr({ id: 'col-brown', english: 'brown', garhwali: 'भूरु', romanization: 'bhūru', partOfSpeech: 'adjective', category: 'colours', label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
+  expr({ id: 'col-black', english: 'black', native: 'काळु', romanization: 'kāḷu', partOfSpeech: 'adjective', category: 'colours', label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
+  expr({ id: 'col-white', group: 'white', english: 'white', native: 'सफ्येद', romanization: 'safyed', partOfSpeech: 'adjective', category: 'colours', alternatives: ['col-white-2'], label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
+  expr({ id: 'col-white-2', group: 'white', english: 'white (alternative form)', native: 'चिट्टु', romanization: 'chiṭṭu', partOfSpeech: 'adjective', category: 'colours', alternatives: ['col-white'], label: 'alternative', confidence: 'medium', sources: ['wikitravel'] }),
+  expr({ id: 'col-red', english: 'red', native: 'रातो', romanization: 'rāto', partOfSpeech: 'adjective', category: 'colours', usage: 'Not lāl as in Hindi.', label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
+  expr({ id: 'col-green', english: 'green', native: 'हरियो', romanization: 'hariyo', partOfSpeech: 'adjective', category: 'colours', label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
+  expr({ id: 'col-yellow', english: 'yellow', native: 'पिंगली', romanization: 'piṅglī', partOfSpeech: 'adjective', category: 'colours', label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
+  expr({ id: 'col-brown', english: 'brown', native: 'भूरु', romanization: 'bhūru', partOfSpeech: 'adjective', category: 'colours', label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
 
   /* ---------------- Body ---------------- */
-  expr({ id: 'b-head', group: 'head', english: 'head', garhwali: 'मुण्ड', romanization: 'muṇḍ', partOfSpeech: 'noun', category: 'body', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
-  expr({ id: 'b-kapal', group: 'head', english: 'head / forehead', garhwali: 'कपाळ', romanization: 'kapāḷ', partOfSpeech: 'noun', category: 'body', label: 'alternative', confidence: 'low', sources: ['wikt-swadesh'], flags: ['Listed under "head"; may specifically mean forehead.'] }),
-  expr({ id: 'b-eye', english: 'eye', garhwali: 'आंखी', romanization: 'āṅkhī', partOfSpeech: 'noun', category: 'body', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
-  expr({ id: 'b-ear', english: 'ear', garhwali: 'कन्दूड़', romanization: 'kandūṛ', sourceSpellings: ['कन्दूड़', 'कन्याल (kanyāl)'], partOfSpeech: 'noun', category: 'body', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
-  expr({ id: 'b-nose', english: 'nose', garhwali: 'नक्वड़ी', romanization: 'nakwaṛī', sourceSpellings: ['नक्वड़ी', 'नाक'], partOfSpeech: 'noun', category: 'body', usage: 'नाक (nāk) is also listed.', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
-  expr({ id: 'b-mouth', english: 'mouth', garhwali: 'गिच्च', romanization: 'gichch', partOfSpeech: 'noun', category: 'body', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
-  expr({ id: 'b-hand', english: 'hand', garhwali: 'हत्थ', romanization: 'hatth', pronunciation: 'hut-th — hold the t', partOfSpeech: 'noun', category: 'body', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
-  expr({ id: 'b-foot', english: 'foot / leg', garhwali: 'खुट्टु', romanization: 'khuṭṭu', sourceSpellings: ['खुट्टू', 'खुट्टी'], partOfSpeech: 'noun', category: 'body', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'b-head', group: 'head', english: 'head', native: 'मुण्ड', romanization: 'muṇḍ', partOfSpeech: 'noun', category: 'body', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'b-kapal', group: 'head', english: 'head / forehead', native: 'कपाळ', romanization: 'kapāḷ', partOfSpeech: 'noun', category: 'body', label: 'alternative', confidence: 'low', sources: ['wikt-swadesh'], flags: ['Listed under "head"; may specifically mean forehead.'] }),
+  expr({ id: 'b-eye', english: 'eye', native: 'आंखी', romanization: 'āṅkhī', partOfSpeech: 'noun', category: 'body', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'b-ear', english: 'ear', native: 'कन्दूड़', romanization: 'kandūṛ', sourceSpellings: ['कन्दूड़', 'कन्याल (kanyāl)'], partOfSpeech: 'noun', category: 'body', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'b-nose', english: 'nose', native: 'नक्वड़ी', romanization: 'nakwaṛī', sourceSpellings: ['नक्वड़ी', 'नाक'], partOfSpeech: 'noun', category: 'body', usage: 'नाक (nāk) is also listed.', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'b-mouth', english: 'mouth', native: 'गिच्च', romanization: 'gichch', partOfSpeech: 'noun', category: 'body', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'b-hand', english: 'hand', native: 'हत्थ', romanization: 'hatth', pronunciation: 'hut-th — hold the t', partOfSpeech: 'noun', category: 'body', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'b-foot', english: 'foot / leg', native: 'खुट्टु', romanization: 'khuṭṭu', sourceSpellings: ['खुट्टू', 'खुट्टी'], partOfSpeech: 'noun', category: 'body', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
 
   /* ---------------- Animals & nature ---------------- */
-  expr({ id: 'a-dog', group: 'dog', english: 'dog', garhwali: 'कुकुर', romanization: 'kukur', partOfSpeech: 'noun', category: 'animals', alternatives: ['a-dog-2'], label: 'common', confidence: 'high', sources: ['wikt-swadesh', 'wikt-pahari'] }),
-  expr({ id: 'a-dog-2', group: 'dog', english: 'dog (alternative form)', garhwali: 'छौलु', romanization: 'chhaulu', partOfSpeech: 'noun', category: 'animals', alternatives: ['a-dog'], label: 'alternative', confidence: 'medium', sources: ['wikt-swadesh', 'wikt-pahari'], flags: ['Region not documented.'] }),
-  expr({ id: 'a-fish', english: 'fish', garhwali: 'माछु', romanization: 'māchhu', sourceSpellings: ['माछु', 'माछि', 'मच्छि'], partOfSpeech: 'noun', category: 'animals', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
-  expr({ id: 'a-bird', english: 'bird', garhwali: 'चखुलि', romanization: 'chakhuli', sourceSpellings: ['चखुलि', 'चखुल', 'चखुलु'], partOfSpeech: 'noun', category: 'animals', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
-  expr({ id: 'a-animal', english: 'animal', garhwali: 'जानबर', romanization: 'jānbar', partOfSpeech: 'noun', category: 'animals', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
-  expr({ id: 'nat-water', english: 'water', garhwali: 'पाणी', romanization: 'pāṇī', pronunciation: 'PAA-ṇee — retroflex ṇ, tongue curled back', partOfSpeech: 'noun', category: 'nature', label: 'common', confidence: 'high', sources: ['wikt-swadesh', 'wikt-pahari'] }),
-  expr({ id: 'nat-salt', english: 'salt', garhwali: 'लूण', romanization: 'lūṇ', sourceSpellings: ['लूण', 'नुल्लु'], partOfSpeech: 'noun', category: 'food', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'a-dog', group: 'dog', english: 'dog', native: 'कुकुर', romanization: 'kukur', partOfSpeech: 'noun', category: 'animals', alternatives: ['a-dog-2'], label: 'common', confidence: 'high', sources: ['wikt-swadesh', 'wikt-pahari'] }),
+  expr({ id: 'a-dog-2', group: 'dog', english: 'dog (alternative form)', native: 'छौलु', romanization: 'chhaulu', partOfSpeech: 'noun', category: 'animals', alternatives: ['a-dog'], label: 'alternative', confidence: 'medium', sources: ['wikt-swadesh', 'wikt-pahari'], flags: ['Region not documented.'] }),
+  expr({ id: 'a-fish', english: 'fish', native: 'माछु', romanization: 'māchhu', sourceSpellings: ['माछु', 'माछि', 'मच्छि'], partOfSpeech: 'noun', category: 'animals', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'a-bird', english: 'bird', native: 'चखुलि', romanization: 'chakhuli', sourceSpellings: ['चखुलि', 'चखुल', 'चखुलु'], partOfSpeech: 'noun', category: 'animals', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'a-animal', english: 'animal', native: 'जानबर', romanization: 'jānbar', partOfSpeech: 'noun', category: 'animals', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'nat-water', english: 'water', native: 'पाणी', romanization: 'pāṇī', pronunciation: 'PAA-ṇee — retroflex ṇ, tongue curled back', partOfSpeech: 'noun', category: 'nature', label: 'common', confidence: 'high', sources: ['wikt-swadesh', 'wikt-pahari'] }),
+  expr({ id: 'nat-salt', english: 'salt', native: 'लूण', romanization: 'lūṇ', sourceSpellings: ['लूण', 'नुल्लु'], partOfSpeech: 'noun', category: 'food', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
 
   /* ---------------- Food & culture ---------------- */
   expr({ id: 'fd-bhat', group: 'rice', english: 'cooked rice', romanization: 'bhāt', partOfSpeech: 'noun', category: 'food', label: 'common', confidence: 'low', sources: ['food-articles'], flags: ['Attested in food writing, not a linguistic source.'] }),
@@ -304,19 +304,19 @@ export const topics = [
   expr({ id: 'fd-mandua', english: 'finger millet (mandua)', romanization: 'maṇḍuā', partOfSpeech: 'noun', category: 'food', label: 'common', confidence: 'low', sources: ['food-articles'], flags: ['Sources disagree on whether "koda" names this millet or kodo millet.'] }),
 
   /* ---------------- People & describing ---------------- */
-  expr({ id: 'pp-woman', group: 'person', english: 'woman', garhwali: 'कज्याण', romanization: 'kajyāṇ', sourceSpellings: ['कज्याण', 'ब्यटुल (byaṭul)'], partOfSpeech: 'noun', category: 'people', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'], flags: ['Wiktionary also lists ब्यटुल; difference in use unknown (possibly "wife").'] }),
-  expr({ id: 'pp-man', group: 'person', english: 'man', garhwali: 'आदिम', romanization: 'ādim', sourceSpellings: ['आदिम', 'कजे (kaje)'], partOfSpeech: 'noun', category: 'people', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
-  expr({ id: 'pp-person', group: 'person', english: 'person / human being', garhwali: 'मनखी', romanization: 'mankhī', sourceSpellings: ['मनखी', 'मणाली', 'जण'], partOfSpeech: 'noun', category: 'people', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
-  expr({ id: 'ds-big', english: 'big', garhwali: 'ठुल्लु', romanization: 'ṭhullu', partOfSpeech: 'adjective', category: 'describing', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
-  expr({ id: 'ds-small', english: 'small', garhwali: 'छ्वट्टु', romanization: 'chhwaṭṭu', partOfSpeech: 'adjective', category: 'describing', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'pp-woman', group: 'person', english: 'woman', native: 'कज्याण', romanization: 'kajyāṇ', sourceSpellings: ['कज्याण', 'ब्यटुल (byaṭul)'], partOfSpeech: 'noun', category: 'people', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'], flags: ['Wiktionary also lists ब्यटुल; difference in use unknown (possibly "wife").'] }),
+  expr({ id: 'pp-man', group: 'person', english: 'man', native: 'आदिम', romanization: 'ādim', sourceSpellings: ['आदिम', 'कजे (kaje)'], partOfSpeech: 'noun', category: 'people', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'pp-person', group: 'person', english: 'person / human being', native: 'मनखी', romanization: 'mankhī', sourceSpellings: ['मनखी', 'मणाली', 'जण'], partOfSpeech: 'noun', category: 'people', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'ds-big', english: 'big', native: 'ठुल्लु', romanization: 'ṭhullu', partOfSpeech: 'adjective', category: 'describing', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'ds-small', english: 'small', native: 'छ्वट्टु', romanization: 'chhwaṭṭu', partOfSpeech: 'adjective', category: 'describing', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
   expr({ id: 'ds-fine', group: 'fine', english: 'fine / all right', romanization: 'ṭhīk', partOfSpeech: 'adjective', category: 'describing', usage: 'Shared with Hindi.', label: 'common', confidence: 'high', sources: ['gg-rawat', 'polyglotclub'] }),
   expr({ id: 'ds-clever', english: 'clever', romanization: 'chalāk', partOfSpeech: 'adjective', category: 'describing', label: 'common', confidence: 'medium', sources: ['gg-rawat'] }),
 
   /* ---------------- Directions ---------------- */
-  expr({ id: 'dir-near', english: 'near', garhwali: 'न्याड़', romanization: 'nyāṛ', sourceSpellings: ['न्याड़', 'नजिक (najik)'], partOfSpeech: 'adverb', category: 'directions', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
-  expr({ id: 'dir-far', english: 'far', garhwali: 'दूर', romanization: 'dūr', sourceSpellings: ['दूर', 'अफार (aphār)', 'लंक', 'लंख'], partOfSpeech: 'adverb', category: 'directions', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
-  expr({ id: 'dir-up', english: 'up / uphill', garhwali: 'मथैं', romanization: 'mathaiṁ', sourceSpellings: ['मथैं', 'मथलैं'], partOfSpeech: 'adverb', category: 'directions', usage: 'In the hills, directions are often given as uphill/downhill.', label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
-  expr({ id: 'dir-down', english: 'down / downhill', garhwali: 'मुड़ि', romanization: 'muṛi', sourceSpellings: ['मुडि़', 'मूड़', 'तळतीर'], partOfSpeech: 'adverb', category: 'directions', label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
+  expr({ id: 'dir-near', english: 'near', native: 'न्याड़', romanization: 'nyāṛ', sourceSpellings: ['न्याड़', 'नजिक (najik)'], partOfSpeech: 'adverb', category: 'directions', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'dir-far', english: 'far', native: 'दूर', romanization: 'dūr', sourceSpellings: ['दूर', 'अफार (aphār)', 'लंक', 'लंख'], partOfSpeech: 'adverb', category: 'directions', label: 'common', confidence: 'medium', sources: ['wikt-swadesh'] }),
+  expr({ id: 'dir-up', english: 'up / uphill', native: 'मथैं', romanization: 'mathaiṁ', sourceSpellings: ['मथैं', 'मथलैं'], partOfSpeech: 'adverb', category: 'directions', usage: 'In the hills, directions are often given as uphill/downhill.', label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
+  expr({ id: 'dir-down', english: 'down / downhill', native: 'मुड़ि', romanization: 'muṛi', sourceSpellings: ['मुडि़', 'मूड़', 'तळतीर'], partOfSpeech: 'adverb', category: 'directions', label: 'common', confidence: 'medium', sources: ['wikitravel'] }),
 
   /* ---------------- Verbs ---------------- */
   expr({ id: 'v-khanu', english: 'to eat', romanization: 'khānu', sourceSpellings: ['Khanu'], partOfSpeech: 'verb (dictionary form)', category: 'verbs', label: 'common', confidence: 'low', sources: ['languageshome'], flags: ['Ending may be -ṇu (retroflex) in careful speech; the source writes -nu.'] }),
