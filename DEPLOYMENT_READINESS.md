@@ -61,6 +61,7 @@ documented, and come from hosting limits or owner-only settings, not from defect
 | 49149834813 / 49149834800 | `d564649` | ✅ success | ✅ success | ❌ Pages not enabled |
 | 49150565596 / 49150565608 | `e48e67c` | ✅ success | ❌ 1 result, gate failed (SEC-15) | ❌ Pages not enabled |
 | 49150775354 | `6a6f578` | ✅ success | ✅ 0 results | ❌ Pages not enabled |
+| 49236954678 / 49236954615 | `7e0e76e` (Nepali + computer voice) | ✅ success | ✅ success | ❌ Pages not enabled |
 
 In CI, `npm audit` found 0 vulnerabilities; 388 packages have verified registry signatures and 165 have verified
 attestations; the 30 unit and 20 browser tests passed.
