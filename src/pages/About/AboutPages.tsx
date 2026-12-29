@@ -225,6 +225,7 @@ export function MorePage() {
     { to: '/grammar', t: 'Grammar', d: `How ${name} sentences work`, i: '🧩' },
     { to: '/conversations', t: 'Conversations', d: 'Dialogues to study and role-play', i: '💬' },
     { to: '/listening', t: 'Listening', d: 'Computer voice, recordings and pronunciation', i: '🎧' },
+    { to: '/songs', t: 'Songs', d: 'Well-loved songs and what their phrases mean', i: '🎶' },
     { to: '/dialects', t: course.variationTitle, d: course.id === 'nepali' ? 'Dialects and the ladder of respect' : 'Srinagaria, Tehriyali, Rathwali…', i: '🏔️' },
     { to: '/progress', t: 'Progress', d: 'XP, streaks and badges', i: '📈' },
     { to: '/about', t: `About ${name}`, d: 'The language and this course', i: 'ℹ️' },

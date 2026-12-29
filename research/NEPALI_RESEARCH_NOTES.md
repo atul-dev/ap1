@@ -72,7 +72,15 @@ The course defaults to तपाईं and explains the others.
   labelled "approx. · Hindi". The Hindi voice tends to keep or drop the inherent *a* the Hindi way.
 - No recordings exist yet. A native speaker is always the model; the voice is a guide.
 
-## 6. Still needed
+## 6. Songs (`src/data/songs.ts`)
+
+Sources: Wikipedia articles on the national anthem (Sayaun Thunga Phulka), Resham Firiri, Dohori, Tamang Selo,
+Hira Devi Waiba, Narayan Gopal and Music of Nepal (for Garhwali: Narendra Singh Negi, Jagar, Bedu Pako Baro Masa
+and Music of Uttarakhand). Words explained without a course item were looked up on Wiktionary (सय, फूल, माला,
+एउटै, एउटा, मान्छे, माया, त). Not found and therefore not translated: थुँगा, रेशम, फिरिरि, चुरा, अस्तुरा, यति.
+Only titles or a single line are quoted; the validator rejects any phrase longer than 12 words.
+
+## 7. Still needed
 
 - A native-speaker review of every item (nothing is marked verified).
 - Recordings, credited to each speaker.

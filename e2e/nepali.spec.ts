@@ -135,3 +135,25 @@ test('listen and repeat reads the words of a topic', async ({ page }) => {
   await page.getByTestId('listen-repeat-start').click();
   await expect.poll(async () => (await spoken(page)).length, { timeout: 10_000 }).toBeGreaterThan(1);
 });
+
+test('the songs page shows each course’s songs and explains phrases', async ({ page }) => {
+  const errors = trackErrors(page);
+  await stubSpeech(page, ['ne-NP', 'hi-IN']);
+  await page.goto('#/more');
+  await page.getByRole('link', { name: /Songs/ }).click();
+  await expect(page).toHaveURL(/#\/songs$/);
+  // Garhwali: the Kumaoni song is labelled as Kumaoni.
+  await expect(page.locator('[data-song="so-bedu-pako"]').getByTestId('song-language')).toContainText('Kumaoni');
+  await expect(page.locator('[data-song="ne-so-anthem"]')).toHaveCount(0);
+
+  await page.getByTestId('course-nepali').click();
+  const anthem = page.locator('[data-song="ne-so-anthem"]');
+  await expect(anthem).toContainText('Hundreds of Flowers');
+  await expect(page.locator('[data-song="so-bedu-pako"]')).toHaveCount(0);
+  await anthem.getByTestId('speak-button').first().click();
+  await expect.poll(async () => (await spoken(page)).map((u) => u.text)).toEqual(['सयौं थुँगा फूलका हामी, एउटै माला नेपाली']);
+  // A word taught in the course links to its page.
+  await anthem.getByRole('link', { name: 'in the course' }).first().click();
+  await expect(page).toHaveURL(/#\/word\/ne-/);
+  expect(errors).toEqual([]);
+});

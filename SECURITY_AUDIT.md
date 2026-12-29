@@ -242,6 +242,9 @@ Re-reviewed after adding a second course (Nepali) and text-to-speech. No new cri
 | Scans re-run | `npm audit`: 0 vulnerabilities (no dependency was added). `detect-secrets` 1.5.0 on every changed and new file: no results. Sink search (`innerHTML`, `eval`, `new Function`, `document.write`): none. `oxlint --deny-warnings`: clean |
 | Tests | Vitest **46 passed** (16 new: course separation, Nepali content rules, cross-course progress, settings sanitising, voice choice, romanisation). Playwright **29 passed** on the production build under `/ap1/` (9 new, with the speech engine replaced by a recorder: course switching, Nepali lesson flow, the exact Nepali voice, the Hindi fallback labelled approximate, Garhwali always approximate, no button without a voice, turning the voice off, listen and repeat; the phone layout test now also covers Nepali pages) |
 
+Songs section (added later the same week): static data rendered as text, no new dependency, no embedded players or
+third-party media. External links are only the cited Wikipedia sources, through the same `safeExternalUrl()` check.
+
 ---
 
 ## 11. Findings and remaining risks

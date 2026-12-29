@@ -147,3 +147,27 @@ describe('simple romanisation of Nepali', () => {
     expect(expressionById['ne-g-namaste']).toBeDefined();
   });
 });
+
+describe('songs', async () => {
+  const { songs, songsFor } = await import('../data/songs');
+  it('has songs in both courses, each kept to its own course', () => {
+    expect(songsFor('garhwali').length).toBeGreaterThanOrEqual(3);
+    expect(songsFor('nepali').length).toBeGreaterThanOrEqual(5);
+    for (const c of ['garhwali', 'nepali'] as const) for (const s of songsFor(c)) expect(courseOfId(s.id)).toBe(c);
+  });
+
+  it('quotes only short phrases and cites a source for every phrase', () => {
+    for (const s of songs) {
+      for (const p of s.phrases) {
+        expect(p.sources.length).toBeGreaterThan(0);
+        expect((p.native ?? p.romanization).split(/\s+/).length).toBeLessThanOrEqual(12);
+      }
+    }
+  });
+
+  it('labels a song that is not in the course language', () => {
+    const bedu = songs.find((s) => s.id === 'so-bedu-pako')!;
+    expect(bedu.language).toMatch(/Kumaoni/);
+    expect(bedu.langCode).toBe('kfy');
+  });
+});

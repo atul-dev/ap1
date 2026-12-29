@@ -24,7 +24,11 @@ export function ListeningPage() {
     <div className="space-y-6">
       <PageHeader eyebrow="Listening" title={`Hear ${course.name}`}>
         Pronunciation is learned by ear. Native-speaker recordings are always best; until there are enough, the computer voice can read every word
-        that has a Devanagari spelling.
+        that has a Devanagari spelling. Songs are a great way in: see{' '}
+        <Link to="/songs" className="text-pine-700 underline decoration-pine-300">
+          songs and their phrases
+        </Link>
+        .
       </PageHeader>
 
       <SpeechNotice course={course.id} />

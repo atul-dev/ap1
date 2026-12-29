@@ -331,3 +331,48 @@ export interface DialectComparison {
   sources: SourceId[];
   notes?: string;
 }
+
+/** One word of a song phrase, explained. */
+export interface SongWord {
+  native: string;
+  romanization: string;
+  english: string;
+  /** Course item that teaches this word, if any (same course as the song). */
+  expressionId?: string;
+}
+
+/**
+ * A short phrase from a song (or a song's title) with its meaning.
+ * Only short quotations are used: songs keep their copyright, and the course
+ * explains phrases rather than reproducing lyrics.
+ */
+export interface SongPhrase {
+  /** Devanagari as printed by the source; absent when the source gives only Roman letters. */
+  native?: string;
+  romanization: string;
+  english: string;
+  /** Whose translation `english` is: the source's own, or the course's word-by-word reading. */
+  translation: 'source' | 'course';
+  words?: SongWord[];
+  note?: string;
+  sources: SourceId[];
+}
+
+export interface Song {
+  /** "so-" for Garhwali, "ne-so-" for Nepali. */
+  id: string;
+  title: string;
+  nativeTitle?: string;
+  englishTitle?: string;
+  kind: 'folk song' | 'national anthem' | 'song tradition' | 'singer' | 'genre';
+  /** Language of the song when it is not the course language (e.g. Kumaoni). */
+  language?: string;
+  /** BCP 47 code for that language (e.g. "kfy" for Kumaoni), used for the page's lang attributes. */
+  langCode?: string;
+  credits?: string;
+  about: string[];
+  phrases: SongPhrase[];
+  /** Short list of other titles named by the source (titles only, no lyrics). */
+  alsoKnown?: { title: string; note?: string }[];
+  sources: SourceId[];
+}

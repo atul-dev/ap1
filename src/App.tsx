@@ -11,6 +11,7 @@ import { DialectsPage } from './pages/Dialects/DialectsPage';
 import { GrammarPage, GrammarTopicPage } from './pages/Grammar/GrammarPages';
 import { HomePage } from './pages/Home/HomePage';
 import { LessonPage, LessonPracticePage } from './pages/Lesson/LessonPage';
+import { SongsPage } from './pages/Songs/SongsPage';
 import { ListeningPage } from './pages/Listening/ListeningPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { AssessmentPage, PracticePage, PracticeSessionPage } from './pages/Practice/PracticePages';
@@ -57,6 +58,7 @@ export default function App() {
               <Route path="/practice" element={<PracticePage />} />
               <Route path="/practice/session" element={<Remount><PracticeSessionPage /></Remount>} />
               <Route path="/listening" element={<ListeningPage />} />
+              <Route path="/songs" element={<SongsPage />} />
               <Route path="/conversations" element={<ConversationsPage />} />
               <Route path="/conversations/:conversationId" element={<Remount><ConversationPage /></Remount>} />
               <Route path="/dialects" element={<DialectsPage />} />

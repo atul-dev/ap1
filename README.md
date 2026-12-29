@@ -22,6 +22,11 @@ Switch course with the Garhwali / Nepali buttons in the header; progress is kept
   button says **"approx. · Hindi"**. Native-speaker recordings, once added, always replace the computer voice.
   The Listening page has a listen-and-repeat drill; Settings has an on/off switch, a speed control and a
   test button for each course.
+- **Songs and their phrases** (More → Songs), for both courses: well-loved songs, singers and song traditions
+  (for Nepali: the national anthem, "Resham Firiri", dohori, Tamang Selo, Narayan Gopal; for Garhwali: Narendra Singh Negi,
+  Jagar, and the Kumaoni "Bedu Pako Baro Masa", labelled as Kumaoni). Each explains short phrases word by word with the
+  computer voice. Songs keep their copyright, so only a title or a line is quoted, never whole lyrics, and every
+  translation says whether it is the source's or the course's word-by-word reading. Data: `src/data/songs.ts`.
 - **Garhwali: 10 levels, 50 lessons** (Level 0 Introduction → Level 9 Learning with speakers). Each lesson has an
   objective, new words with romanisation, Devanagari (where a source prints it) and meaning,
   explanations, practice and a revision summary, plus regional alternatives, a dialogue, a cultural

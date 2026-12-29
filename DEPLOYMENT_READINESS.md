@@ -11,7 +11,7 @@
 | 3 | No exposed secrets | ✅ Pass | `detect-secrets` and history search found none. No secrets are used anywhere |
 | 4 | Production build succeeds | ✅ Pass | `npm run build`: 16 precached files, ~1.0 MB, no source maps |
 | 5 | TypeScript checks pass | ✅ Pass | `tsc -b`: no errors |
-| 6 | Core functionality works | ✅ Pass | 46 unit and 29 browser tests on the production build served under `/ap1/` (both courses, the computer voice with a stubbed speech engine, phone layout) |
+| 6 | Core functionality works | ✅ Pass | 49 unit and 30 browser tests on the production build served under `/ap1/` (both courses, the computer voice with a stubbed speech engine, phone layout) |
 | 7 | GitHub Actions workflow is secure | ✅ Pass | Least-privilege permissions, SHA-pinned official actions, no `pull_request_target`, no secrets. `actionlint` and `zizmor` are clean |
 | 8 | Repository contains no sensitive information | ✅ Pass | See audit §7 |
 | 9 | Static hosting compatibility confirmed | ✅ Pass | Relative base, hash routing, `404.html`, offline reload. All tested under a sub-path |
@@ -39,9 +39,9 @@ Re-run on 2026-12-14 after adding the Nepali course and text-to-speech. No depen
 | `npm audit --audit-level=high` | 0 vulnerabilities |
 | `npm run lint` (`--deny-warnings`) | 0 warnings |
 | `tsc -b` | Pass |
-| `npm test` | 46 / 46 passed |
+| `npm test` | 49 / 49 passed |
 | `npm run build` | Pass |
-| `npm run test:e2e` | 29 / 29 passed |
+| `npm run test:e2e` | 30 / 30 passed |
 
 ## Deployment prerequisite
 

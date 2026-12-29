@@ -4,6 +4,7 @@ import { alternativeSets, comparisons, varieties } from '../data/dialects';
 import { grammarTopics } from '../data/grammar';
 import { sourceById } from '../data/sources';
 import { expressionById, expressions } from '../data/vocabulary';
+import { songs } from '../data/songs';
 import type { Block, Exercise } from '../types/content';
 import { courseOfId } from '../data/courses';
 import { nepaliAlternativeSets, nepaliDialectGroups, nepaliRegisterTable } from '../data/nepali/dialects';
@@ -25,6 +26,7 @@ export function validateContent(): string[] {
     ...levels.map((l) => l.id),
     ...grammarTopics.map((g) => g.id),
     ...conversations.map((c) => c.id),
+    ...songs.map((s) => s.id),
   ]) {
     if (seen.has(id)) err(`Duplicate id: ${id}`);
     seen.add(id);
@@ -133,6 +135,32 @@ export function validateContent(): string[] {
   for (const level of levels) {
     const sameCourse = levels.filter((l) => courseOfId(l.id) === courseOfId(level.id));
     if (sameCourse.filter((l) => l.number === level.number).length > 1) err(`${level.id}: duplicate level number in its course`);
+  }
+
+  // ---- songs: sourced facts, short quotes, links only within the course
+  const deva = /[\u0900-\u097F]/;
+  for (const song of songs) {
+    const course = courseOfId(song.id);
+    if (!/^(ne-)?so-[a-z0-9-]+$/.test(song.id)) err(`${song.id}: song ids start with "so-" (Garhwali) or "ne-so-" (Nepali)`);
+    if (!song.sources.length) err(`${song.id}: a song needs a source`);
+    if (!song.phrases.length) err(`${song.id}: a song needs at least one phrase`);
+    if (song.nativeTitle && !deva.test(song.nativeTitle)) err(`${song.id}: nativeTitle must be Devanagari`);
+    const allSources = [...song.sources, ...song.phrases.flatMap((p) => p.sources)];
+    for (const s of allSources) if (!sourceById[s]) err(`${song.id}: unknown source "${s}"`);
+    for (const p of song.phrases) {
+      if (!p.sources.length) err(`${song.id}: phrase "${p.romanization}" needs a source`);
+      if (p.native && !deva.test(p.native)) err(`${song.id}: phrase native text must be Devanagari`);
+      // Short quotations only: lyrics are never reproduced at length.
+      if ((p.native ?? p.romanization).split(/\s+/).length > 12) err(`${song.id}: phrase "${p.romanization}" is too long to quote`);
+      for (const w of p.words ?? []) {
+        if (w.expressionId) {
+          if (!expressionById[w.expressionId]) err(`${song.id}: unknown expression ${w.expressionId}`);
+          else if (courseOfId(w.expressionId) !== course) err(`${song.id}: ${w.expressionId} belongs to another course`);
+        } else if (course === 'nepali' && p.translation === 'course' && !p.sources.includes('wikt-ne')) {
+          err(`${song.id}: word "${w.native}" is explained by the course, so the phrase must cite wikt-ne`);
+        }
+      }
+    }
   }
 
   return errors;
