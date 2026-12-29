@@ -34,6 +34,9 @@ export const CSP = [
  * served at any depth, so it cannot use relative links). CI sets it to
  * "/<repository>/" for GitHub Pages; it defaults to "/".
  */
+/** Escapes every regular-expression metacharacter, backslash included. */
+const escapeRegExp = (text: string) => text.replace(/[\\^$.*+?()[\]{}|/-]/g, '\\$&');
+
 const SITE_BASE = (() => {
   const b = process.env.SITE_BASE_PATH ?? '/';
   if (!/^\/([A-Za-z0-9._-]+\/)*$/.test(b)) throw new Error(`SITE_BASE_PATH must look like "/repo/", got "${b}"`);
@@ -116,7 +119,7 @@ export default defineConfig({
         // serves 404.html (a redirect home). Without this, the cached
         // index.html would be served at e.g. /repo/a/b, where its relative
         // asset links break and the page stays blank.
-        navigateFallbackAllowlist: [new RegExp(`^${SITE_BASE.replace(/[.]/g, '\\.')}(index\\.html)?$`)],
+        navigateFallbackAllowlist: [new RegExp(`^${escapeRegExp(SITE_BASE)}(index\\.html)?$`)],
         // Course text only needs Latin, Latin Extended and Devanagari glyphs.
         globIgnores: ['**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2', '404.html'],
         // Recordings added later are cached the first time they are played.

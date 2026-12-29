@@ -267,7 +267,7 @@ third-party media. External links are only the cited Wikipedia sources, through 
 | SEC-12 | Info | Duplicate precache entries; implicit cache cleanup | Deduplicated; explicit cleanup and quota handling |
 | SEC-13 | Info | Export link revoked before download could start in some browsers | Delayed revoke |
 | SEC-14 | Info | Lint did not enforce security rules or fail on warnings | Security rules as errors, `--deny-warnings` |
-| SEC-16 | Low | Found on the live site: the service worker answered every navigation with the cached `index.html`, so a mistyped path (e.g. `/ap1/a/b`) showed a blank page (relative asset links resolved under the wrong folder) instead of the 404 redirect | `navigateFallbackAllowlist` limits the fallback to the app root; browser-tested |
+| SEC-16 | Low | Found on the live site: the service worker answered every navigation with the cached `index.html`, so a mistyped path (e.g. `/ap1/a/b`) showed a blank page (relative asset links resolved under the wrong folder) instead of the 404 redirect | `navigateFallbackAllowlist` limits the fallback to the app root; browser-tested. CodeQL flagged the first version of the pattern for escaping only `.` (not exploitable: the base path is validated); every metacharacter is now escaped |
 | SEC-15 | Low (CodeQL rates the rule high) | `scripts/content-report.ts` escaped `\|` but not `\\` when writing Markdown tables, so crafted content could break table markup in the generated report. It is a build-time developer tool; nothing it touches reaches users | Escape backslashes first, then pipes and newlines. Found by CodeQL in CI |
 
 ### Remaining (accepted or needing the repository owner)
