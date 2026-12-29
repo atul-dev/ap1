@@ -11,7 +11,7 @@
 | 3 | No exposed secrets | ✅ Pass | `detect-secrets` and history search found none. No secrets are used anywhere |
 | 4 | Production build succeeds | ✅ Pass | `npm run build`: 16 precached files, ~1.0 MB, no source maps |
 | 5 | TypeScript checks pass | ✅ Pass | `tsc -b`: no errors |
-| 6 | Core functionality works | ✅ Pass | 49 unit and 30 browser tests on the production build served under `/ap1/` (both courses, the computer voice with a stubbed speech engine, phone layout) |
+| 6 | Core functionality works | ✅ Pass | 49 unit and 31 browser tests on the production build served under `/ap1/` (both courses, the computer voice with a stubbed speech engine, phone layout) |
 | 7 | GitHub Actions workflow is secure | ✅ Pass | Least-privilege permissions, SHA-pinned official actions, no `pull_request_target`, no secrets. `actionlint` and `zizmor` are clean |
 | 8 | Repository contains no sensitive information | ✅ Pass | See audit §7 |
 | 9 | Static hosting compatibility confirmed | ✅ Pass | Relative base, hash routing, `404.html`, offline reload. All tested under a sub-path |
@@ -41,7 +41,7 @@ Re-run on 2026-12-14 after adding the Nepali course and text-to-speech. No depen
 | `tsc -b` | Pass |
 | `npm test` | 49 / 49 passed |
 | `npm run build` | Pass |
-| `npm run test:e2e` | 30 / 30 passed |
+| `npm run test:e2e` | 31 / 31 passed |
 
 ## Deployment prerequisite
 
@@ -62,30 +62,21 @@ documented, and come from hosting limits or owner-only settings, not from defect
 | 49150565596 / 49150565608 | `e48e67c` | ✅ success | ❌ 1 result, gate failed (SEC-15) | ❌ Pages not enabled |
 | 49150775354 | `6a6f578` | ✅ success | ✅ 0 results | ❌ Pages not enabled |
 | 49236954678 / 49236954615 | `7e0e76e` (Nepali + computer voice) | ✅ success | ✅ success | ❌ Pages not enabled |
+| 52607340776 / 52607340848 | `70d288e` (songs) | ✅ success | ✅ success | ✅ deployed |
 
 In CI, `npm audit` found 0 vulnerabilities; 388 packages have verified registry signatures and 165 have verified
 attestations; the 30 unit and 20 browser tests passed.
 
 ## Deployment record
 
-**Status: BLOCKED. Not deployed.**
+**Status: DEPLOYED.** The repository owner enabled GitHub Pages. Run 52607340776 (commit `70d288e`) passed every
+check and deployed: **https://atul-dev.github.io/ap1/** returns 200 with the CSP in place, and the routes, both
+courses and the Songs page were opened in a real browser on the live site with no console errors.
 
-The deploy job reaches GitHub's official `actions/deploy-pages` step with a verified artifact. It then fails with:
+The live check found one defect, fixed in the next commit (SEC-16 in `SECURITY_AUDIT.md`): once the service worker
+was installed, a mistyped path such as `/ap1/deep/missing` was answered with the cached app shell, whose relative
+asset links broke, leaving a blank page instead of GitHub's 404 redirect. The service worker now answers only the app
+root, and a browser test checks it.
 
-```
-Creating Pages deployment failed — HttpError: Not Found
-Ensure GitHub Pages has been enabled: https://github.com/atul-dev/ap1/settings/pages
-```
-
-The repository has `has_pages: false`. Turning Pages on is a repository-settings change. This session's GitHub
-access refuses that API (`403 Access to this GitHub API path is not permitted through this proxy`), the same
-restriction that blocked renaming the repository. Working around it, for example with a personal access token
-stored as a secret, would weaken the least-privilege design, so that was not done.
-
-**To finish the deployment (owner, about a minute):**
-
-1. Open **https://github.com/atul-dev/ap1/settings/pages**.
-2. Under *Build and deployment → Source*, choose **GitHub Actions**. Nothing else needs changing.
-3. Open the latest *Verify and deploy* run in the **Actions** tab and click **Re-run failed jobs**, or push any commit.
-
-The site will then be at **https://atul-dev.github.io/ap1/**. Nothing in the code needs to change.
+Earlier history: until the owner enabled Pages, the deploy job failed with "Creating Pages deployment failed —
+HttpError: Not Found", because this session's GitHub access cannot change repository settings.

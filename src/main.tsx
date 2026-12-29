@@ -22,7 +22,7 @@ if (framed) {
   a.href = location.href;
   a.target = '_top';
   a.rel = 'noopener noreferrer';
-  a.textContent = 'Open the Garhwali course in its own window';
+  a.textContent = 'Open the Garhwali and Nepali courses in its own window';
   p.append(a);
   document.getElementById('root')!.replaceChildren(p);
 } else {

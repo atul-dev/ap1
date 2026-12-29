@@ -58,10 +58,10 @@ function securityMeta(): Plugin {
     <meta name="referrer" content="no-referrer" />
     <meta http-equiv="refresh" content="0; url=${SITE_BASE}" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page not found — Garhwali</title>
+    <title>Page not found — Garhwali and Nepali courses</title>
   </head>
   <body>
-    <p>This page does not exist. <a href="${SITE_BASE}">Go to the Garhwali course</a>.</p>
+    <p>This page does not exist. <a href="${SITE_BASE}">Go to the courses</a>.</p>
   </body>
 </html>
 `,
@@ -94,9 +94,9 @@ export default defineConfig({
       // Icons are already matched by globPatterns; avoid listing them twice.
       includeManifestIcons: false,
       manifest: {
-        name: 'Garhwali — learn the language of the Garhwal Himalaya',
-        short_name: 'Garhwali',
-        description: 'A structured, source-transparent course in the Garhwali language.',
+        name: 'Garhwali and Nepali — free Himalayan language courses',
+        short_name: 'Pahari',
+        description: 'Structured, source-transparent courses in Garhwali and Nepali.',
         theme_color: '#1f4d3a',
         background_color: '#faf6ef',
         display: 'standalone',
@@ -111,6 +111,12 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
         cleanupOutdatedCaches: true,
+        // The app is one page with hash routes, so only its root is answered
+        // from the cache. Any other path goes to the network, where the host
+        // serves 404.html (a redirect home). Without this, the cached
+        // index.html would be served at e.g. /repo/a/b, where its relative
+        // asset links break and the page stays blank.
+        navigateFallbackAllowlist: [new RegExp(`^${SITE_BASE.replace(/[.]/g, '\\.')}(index\\.html)?$`)],
         // Course text only needs Latin, Latin Extended and Devanagari glyphs.
         globIgnores: ['**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2', '404.html'],
         // Recordings added later are cached the first time they are played.

@@ -139,7 +139,7 @@ test('the app refuses to run inside a frame', async ({ page }) => {
   );
   await page.goto('./__frame-test.html');
   const frame = page.frameLocator('iframe');
-  await expect(frame.getByRole('link', { name: /open the garhwali course/i })).toBeVisible();
+  await expect(frame.getByRole('link', { name: /open the garhwali and nepali courses/i })).toBeVisible();
   await expect(frame.locator('h1')).toHaveCount(0);
 });
 

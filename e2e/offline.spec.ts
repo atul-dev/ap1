@@ -21,3 +21,17 @@ test('the app works offline once it has been visited', async ({ page, context })
   await expect(page.locator('[lang="gbm-Deva"]').first()).toBeVisible();
   await context.setOffline(false);
 });
+
+test('the service worker answers only the app root, so unknown paths reach the host’s 404 redirect', async ({ page }) => {
+  await page.goto('./');
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) {
+      await new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
+    }
+  });
+  const root = await page.goto('./');
+  expect(root?.fromServiceWorker()).toBe(true);
+  const deep = await page.goto('deep/missing');
+  expect(deep?.fromServiceWorker()).toBe(false);
+});
